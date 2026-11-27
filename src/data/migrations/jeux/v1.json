@@ -1,0 +1,1418 @@
+{
+ "_note": "Jeu de données réaliste au format 1 (environ 9 semaines d’usage), avec les valeurs attendues après recalcul.",
+ "aujourdhui": "2027-01-28",
+ "attendu": {
+  "points": 2228,
+  "niveaux": {
+   "squat": {
+    "niveau": 1,
+    "ok": 2
+   },
+   "charniere": {
+    "niveau": 2,
+    "ok": 3
+   },
+   "genou": {
+    "niveau": 1,
+    "ok": 3
+   },
+   "pieds": {
+    "niveau": 2,
+    "ok": 0
+   },
+   "gainage": {
+    "niveau": 2,
+    "ok": 1
+   },
+   "tirer": {
+    "niveau": 2,
+    "ok": 1
+   },
+   "pousser": {
+    "niveau": 2,
+    "ok": 2
+   },
+   "epaules": {
+    "niveau": 1,
+    "ok": 8
+   },
+   "mobilite": {
+    "niveau": 1,
+    "ok": 6
+   },
+   "equilibre": {
+    "niveau": 1,
+    "ok": 1
+   }
+  },
+  "nbLogs": 54,
+  "maitrises": 5
+ },
+ "donnees": {
+  "app": "expedition-spantik",
+  "schema": 1,
+  "exporteLe": "2027-01-15T20:00:00.000Z",
+  "journal": [
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "0d8df34e-7539-4964-a356-5f242a28ef53",
+    "date": "2026-11-30",
+    "seq": 1795818266128
+   },
+   {
+    "type": "seance",
+    "min": 45,
+    "ressenti": "normal",
+    "coches": [
+     "squat",
+     "charniere",
+     "genou",
+     "pieds",
+     "gainage",
+     "tirer",
+     "pousser",
+     "epaules"
+    ],
+    "adaptee": false,
+    "id": "e21f82c3-1870-4b1e-bd33-430ff18e8ce5",
+    "date": "2026-11-30",
+    "seq": 1795818266131
+   },
+   {
+    "type": "libre",
+    "activite": "velotaf",
+    "min": 15,
+    "jours": 1,
+    "ressenti": "normal",
+    "remplace": false,
+    "id": "3ce7254a-71f7-43bf-9d4d-ab2d8e3df35f",
+    "date": "2026-11-30",
+    "seq": 1795818266132
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "e7365bda-2a1f-420f-b84e-2b77f593dacc",
+    "date": "2026-12-01",
+    "seq": 1795818266133
+   },
+   {
+    "type": "seance",
+    "min": 40,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "8976c6d8-e564-4b8f-874a-ccdc8af523a1",
+    "date": "2026-12-01",
+    "seq": 1795818266134
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "421af93b-0520-4ef3-9b8c-afa55fa12f82",
+    "date": "2026-12-02",
+    "seq": 1795818266135
+   },
+   {
+    "type": "seance",
+    "min": 15,
+    "ressenti": "normal",
+    "coches": [
+     "mobilite",
+     "equilibre"
+    ],
+    "adaptee": false,
+    "id": "90091fd1-9b98-4ab1-a1fc-282f67fbd3d2",
+    "date": "2026-12-02",
+    "seq": 1795818266136
+   },
+   {
+    "type": "libre",
+    "activite": "velotaf",
+    "min": 15,
+    "jours": 1,
+    "ressenti": "normal",
+    "remplace": false,
+    "id": "6367196e-a8e3-48f8-9f57-5faa214cbf0c",
+    "date": "2026-12-02",
+    "seq": 1795818266137
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "c060d77d-057b-4196-9f5e-a407ee6e062f",
+    "date": "2026-12-03",
+    "seq": 1795818266138
+   },
+   {
+    "type": "seance",
+    "min": 45,
+    "ressenti": "normal",
+    "coches": [
+     "squat",
+     "charniere",
+     "genou",
+     "pieds",
+     "gainage",
+     "tirer",
+     "pousser",
+     "epaules"
+    ],
+    "adaptee": false,
+    "id": "1578a19a-ae06-40dc-8a74-9f8f0af99da9",
+    "date": "2026-12-03",
+    "seq": 1795818266139
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "0c19efac-ba4c-4cc9-b8c6-7ed69f3d0243",
+    "date": "2026-12-04",
+    "seq": 1795818266140
+   },
+   {
+    "type": "libre",
+    "activite": "velotaf",
+    "min": 15,
+    "jours": 1,
+    "ressenti": "normal",
+    "remplace": false,
+    "id": "b055edc1-b3a2-4ef9-bf2a-8671029185b5",
+    "date": "2026-12-04",
+    "seq": 1795818266141
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "f9b4036b-96fc-4ff0-a22d-436be9c8edc1",
+    "date": "2026-12-05",
+    "seq": 1795818266142
+   },
+   {
+    "type": "seance",
+    "min": 90,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "f645da35-8ded-449f-9cdf-ac14abb5ee57",
+    "date": "2026-12-05",
+    "seq": 1795818266143
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "f234bd5e-6964-4d7b-8ea7-571bb5ce37e2",
+    "date": "2026-12-06",
+    "seq": 1795818266144
+   },
+   {
+    "type": "seance",
+    "min": 30,
+    "ressenti": "normal",
+    "coches": [
+     "mobilite",
+     "equilibre"
+    ],
+    "adaptee": false,
+    "id": "b8363417-b10f-4246-b9c2-ac8d4bf37de1",
+    "date": "2026-12-06",
+    "seq": 1795818266145
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "ef687074-818c-4afc-adbb-03f78e0cc29c",
+    "date": "2026-12-07",
+    "seq": 1795818266146
+   },
+   {
+    "type": "seance",
+    "min": 45,
+    "ressenti": "normal",
+    "coches": [
+     "squat",
+     "charniere",
+     "genou",
+     "pieds",
+     "gainage",
+     "tirer",
+     "pousser",
+     "epaules"
+    ],
+    "adaptee": false,
+    "id": "35913e57-5432-4442-b586-72a75edc7956",
+    "date": "2026-12-07",
+    "seq": 1795818266147
+   },
+   {
+    "type": "libre",
+    "activite": "velotaf",
+    "min": 15,
+    "jours": 1,
+    "ressenti": "normal",
+    "remplace": false,
+    "id": "5c49b713-f8c1-40f5-a557-c2bb1d51197f",
+    "date": "2026-12-07",
+    "seq": 1795818266148
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "352bd2e9-a2a2-4fc7-9c44-bf85d7c97090",
+    "date": "2026-12-08",
+    "seq": 1795818266149
+   },
+   {
+    "type": "seance",
+    "min": 40,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "bc0f93d4-eb89-4b11-b849-9907ac21ba41",
+    "date": "2026-12-08",
+    "seq": 1795818266150
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "1134ac46-e18c-4ad8-be01-0934d8c159ee",
+    "date": "2026-12-09",
+    "seq": 1795818266151
+   },
+   {
+    "type": "seance",
+    "min": 15,
+    "ressenti": "normal",
+    "coches": [
+     "mobilite",
+     "equilibre"
+    ],
+    "adaptee": false,
+    "id": "9b23ca12-ff9f-463f-ab71-e21559d069a9",
+    "date": "2026-12-09",
+    "seq": 1795818266152
+   },
+   {
+    "type": "libre",
+    "activite": "velotaf",
+    "min": 15,
+    "jours": 1,
+    "ressenti": "normal",
+    "remplace": false,
+    "id": "82a6a6a4-2612-44a1-a715-43dd39e02ee6",
+    "date": "2026-12-09",
+    "seq": 1795818266153
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "691bab38-b748-4b46-a147-5f1d08236bef",
+    "date": "2026-12-10",
+    "seq": 1795818266154
+   },
+   {
+    "type": "seance",
+    "min": 45,
+    "ressenti": "normal",
+    "coches": [
+     "squat",
+     "charniere",
+     "genou",
+     "pieds",
+     "gainage",
+     "tirer",
+     "pousser",
+     "epaules"
+    ],
+    "adaptee": false,
+    "id": "1c7f517b-206f-4bea-9a75-9e7915229de7",
+    "date": "2026-12-10",
+    "seq": 1795818266155
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "65097b8e-712c-46d5-955b-23cac9b5fb1a",
+    "date": "2026-12-11",
+    "seq": 1795818266156
+   },
+   {
+    "type": "libre",
+    "activite": "velotaf",
+    "min": 15,
+    "jours": 1,
+    "ressenti": "normal",
+    "remplace": false,
+    "id": "af64ddeb-1424-4819-8cd3-d4d83e6e3cae",
+    "date": "2026-12-11",
+    "seq": 1795818266157
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "5c246345-1721-4c6b-b53d-f3bdcee50739",
+    "date": "2026-12-12",
+    "seq": 1795818266158
+   },
+   {
+    "type": "seance",
+    "min": 95,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "f7cce2e4-1599-4a2d-bfac-2043ff5945dc",
+    "date": "2026-12-12",
+    "seq": 1795818266159
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "9cacf69a-acac-44ed-bdec-b330e9379ae0",
+    "date": "2026-12-13",
+    "seq": 1795818266160
+   },
+   {
+    "type": "seance",
+    "min": 30,
+    "ressenti": "normal",
+    "coches": [
+     "mobilite",
+     "equilibre"
+    ],
+    "adaptee": false,
+    "id": "0966f058-3006-461d-b0b7-b10761ba1bd8",
+    "date": "2026-12-13",
+    "seq": 1795818266161
+   },
+   {
+    "type": "repos",
+    "id": "03d01aa4-66ab-4207-909d-be27687ca886",
+    "date": "2026-12-14",
+    "seq": 1795818266162
+   },
+   {
+    "type": "libre",
+    "activite": "dynamo",
+    "min": 45,
+    "jours": 1,
+    "ressenti": "dur",
+    "remplace": false,
+    "id": "120fb4d4-af73-4054-8940-ad0cd37e18bb",
+    "date": "2026-12-14",
+    "seq": 1795818266163
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 2,
+    "gene": 4,
+    "soiree": false,
+    "id": "950d73f3-ecc2-487d-9a50-3f67e7c0bfe9",
+    "date": "2026-12-15",
+    "seq": 1795818266164
+   },
+   {
+    "type": "seance",
+    "min": 15,
+    "ressenti": "normal",
+    "coches": [
+     "equilibre"
+    ],
+    "adaptee": true,
+    "id": "a2a4599c-9084-4172-99b8-f12b18d55ba4",
+    "date": "2026-12-15",
+    "seq": 1795818266165
+   },
+   {
+    "type": "meteo",
+    "sommeil": 3,
+    "energie": 4,
+    "gene": 4,
+    "soiree": false,
+    "id": "93502623-4d62-4fe7-8cb5-ecd4c495fd70",
+    "date": "2026-12-16",
+    "seq": 1795818266166
+   },
+   {
+    "type": "seance",
+    "min": 11,
+    "ressenti": "normal",
+    "coches": [
+     "equilibre"
+    ],
+    "adaptee": true,
+    "id": "9cbd194c-dad1-4280-b179-efe53ac771b3",
+    "date": "2026-12-16",
+    "seq": 1795818266167
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 0,
+    "soiree": false,
+    "id": "a545dc9a-549c-4da4-930c-6e242e5943e5",
+    "date": "2026-12-17",
+    "seq": 1795818266168
+   },
+   {
+    "type": "seance",
+    "min": 45,
+    "ressenti": "normal",
+    "coches": [
+     "squat",
+     "charniere",
+     "gainage",
+     "tirer",
+     "epaules"
+    ],
+    "adaptee": false,
+    "id": "5596d1c3-b6a0-4d42-93ce-d44e4d569d9b",
+    "date": "2026-12-17",
+    "seq": 1795818266169
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 2,
+    "gene": 0,
+    "soiree": false,
+    "id": "02ca98fc-7d9a-4274-a286-7c9cc433b03b",
+    "date": "2026-12-18",
+    "seq": 1795818266170
+   },
+   {
+    "type": "seance",
+    "min": 45,
+    "ressenti": "normal",
+    "coches": [
+     "squat",
+     "charniere",
+     "genou",
+     "tirer"
+    ],
+    "adaptee": false,
+    "id": "6f1c8053-8bb4-49c0-b72a-fc352cbd2d1b",
+    "date": "2026-12-18",
+    "seq": 1795818266171
+   },
+   {
+    "type": "meteo",
+    "sommeil": 3,
+    "energie": 3,
+    "gene": 0,
+    "soiree": false,
+    "id": "bed0a236-b5af-464e-bb3f-a8e99a7c783f",
+    "date": "2026-12-19",
+    "seq": 1795818266172
+   },
+   {
+    "type": "pasAujourdhui",
+    "id": "52025a0c-db30-41f9-8064-8f256d6bf021",
+    "date": "2026-12-19",
+    "seq": 1795818266173
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 2,
+    "gene": 4,
+    "soiree": false,
+    "id": "637c6548-a2b3-48a0-a251-3556696195b5",
+    "date": "2026-12-20",
+    "seq": 1795818266174
+   },
+   {
+    "type": "seance",
+    "min": 15,
+    "ressenti": "normal",
+    "coches": [
+     "mobilite",
+     "equilibre"
+    ],
+    "adaptee": true,
+    "id": "784f2717-9dc6-48c1-a0e7-30719b6e493f",
+    "date": "2026-12-20",
+    "seq": 1795818266175
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 5,
+    "gene": 0,
+    "soiree": false,
+    "id": "5b4fa115-2b9b-4e44-8c9d-848d60bdccc8",
+    "date": "2026-12-21",
+    "seq": 1795818266176
+   },
+   {
+    "type": "seance",
+    "min": 31,
+    "ressenti": "normal",
+    "coches": [
+     "squat",
+     "charniere",
+     "pousser",
+     "epaules"
+    ],
+    "adaptee": false,
+    "id": "1713f98b-c032-461c-8da3-16b17383dbc9",
+    "date": "2026-12-21",
+    "seq": 1795818266177
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 5,
+    "gene": 2,
+    "soiree": false,
+    "id": "bafad6bf-aa3e-429f-a860-b3969e924127",
+    "date": "2026-12-22",
+    "seq": 1795818266178
+   },
+   {
+    "type": "seance",
+    "min": 28,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "bdec8098-c077-4cf7-b958-eea0abcc37d3",
+    "date": "2026-12-22",
+    "seq": 1795818266179
+   },
+   {
+    "type": "meteo",
+    "sommeil": 3,
+    "energie": 3,
+    "gene": 2,
+    "soiree": false,
+    "id": "6429e74f-de75-47fc-b507-89d2fed06b6b",
+    "date": "2026-12-23",
+    "seq": 1795818266180
+   },
+   {
+    "type": "pasAujourdhui",
+    "id": "fbe54e19-4a06-49c4-a38f-d3c8e594517e",
+    "date": "2026-12-23",
+    "seq": 1795818266181
+   },
+   {
+    "type": "meteo",
+    "sommeil": 5,
+    "energie": 4,
+    "gene": 2,
+    "soiree": false,
+    "id": "78f1462b-19ac-4bb1-9146-cc2544b5f043",
+    "date": "2026-12-24",
+    "seq": 1795818266182
+   },
+   {
+    "type": "seance",
+    "min": 31,
+    "ressenti": "normal",
+    "coches": [
+     "charniere",
+     "genou"
+    ],
+    "adaptee": false,
+    "id": "f9011bb2-a3ea-4f5d-b3dc-172bd57cab90",
+    "date": "2026-12-24",
+    "seq": 1795818266183
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 4,
+    "gene": 0,
+    "soiree": true,
+    "id": "f13291c3-c5bf-4d20-a506-f1dfdd1c8c60",
+    "date": "2026-12-25",
+    "seq": 1795818266184
+   },
+   {
+    "type": "meteo",
+    "sommeil": 5,
+    "energie": 4,
+    "gene": 4,
+    "soiree": false,
+    "id": "9b1df6f6-1d09-4b59-b7a0-9dd91401c9c5",
+    "date": "2026-12-26",
+    "seq": 1795818266185
+   },
+   {
+    "type": "seance",
+    "min": 74,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "54fd16e6-d0cb-4e1a-b9b2-e6e6c1c1427f",
+    "date": "2026-12-26",
+    "seq": 1795818266186
+   },
+   {
+    "type": "meteo",
+    "sommeil": 3,
+    "energie": 5,
+    "gene": 4,
+    "soiree": false,
+    "id": "2ea91657-4eef-4edb-b08e-1ecce2c581f8",
+    "date": "2026-12-27",
+    "seq": 1795818266187
+   },
+   {
+    "type": "seance",
+    "min": 15,
+    "ressenti": "normal",
+    "coches": [
+     "equilibre"
+    ],
+    "adaptee": true,
+    "id": "765a0ae8-2a7c-4782-a2cf-5c14ceb2f4ae",
+    "date": "2026-12-27",
+    "seq": 1795818266188
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 4,
+    "gene": 3,
+    "soiree": false,
+    "id": "e8944849-3e39-4946-b29f-1bf2f146921f",
+    "date": "2026-12-28",
+    "seq": 1795818266189
+   },
+   {
+    "type": "seance",
+    "min": 45,
+    "ressenti": "normal",
+    "coches": [
+     "squat",
+     "pieds",
+     "gainage",
+     "pousser"
+    ],
+    "adaptee": false,
+    "id": "83940d9d-b3ce-4077-b1cc-2910abd8b27b",
+    "date": "2026-12-28",
+    "seq": 1795818266190
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "f537f096-4ff5-425e-acdc-22e6c93e9a47",
+    "date": "2026-12-29",
+    "seq": 1795818266191
+   },
+   {
+    "type": "seance",
+    "min": 40,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "042c9b03-16e5-4123-90ef-b43ed21d9471",
+    "date": "2026-12-29",
+    "seq": 1795818266192
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 2,
+    "gene": 0,
+    "soiree": false,
+    "id": "8743dd7a-6e44-417a-9b54-e9ad7059dd8f",
+    "date": "2026-12-30",
+    "seq": 1795818266193
+   },
+   {
+    "type": "seance",
+    "min": 11,
+    "ressenti": "normal",
+    "coches": [
+     "mobilite"
+    ],
+    "adaptee": true,
+    "id": "97371f07-d204-4595-b5d0-e6cd620a6160",
+    "date": "2026-12-30",
+    "seq": 1795818266194
+   },
+   {
+    "type": "meteo",
+    "sommeil": 3,
+    "energie": 2,
+    "gene": 3,
+    "soiree": false,
+    "id": "ec2ea59d-869c-4979-af73-f2bce2352044",
+    "date": "2026-12-31",
+    "seq": 1795818266195
+   },
+   {
+    "type": "pasAujourdhui",
+    "id": "3da77f40-a323-4a4d-8a09-7af9e8a058ee",
+    "date": "2026-12-31",
+    "seq": 1795818266196
+   },
+   {
+    "type": "meteo",
+    "sommeil": 3,
+    "energie": 4,
+    "gene": 0,
+    "soiree": false,
+    "id": "77eaa3df-a84e-42e2-9ea7-d0c14847787c",
+    "date": "2027-01-01",
+    "seq": 1795818266197
+   },
+   {
+    "type": "meteo",
+    "sommeil": 5,
+    "energie": 2,
+    "gene": 2,
+    "soiree": false,
+    "id": "d77548e4-7a28-4b77-9975-a97242e3aee2",
+    "date": "2027-01-02",
+    "seq": 1795818266198
+   },
+   {
+    "type": "seance",
+    "min": 110,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "84c505cb-0764-4a26-a3d0-88b20971fdaf",
+    "date": "2027-01-02",
+    "seq": 1795818266199
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 3,
+    "gene": 1,
+    "soiree": false,
+    "id": "b5e0b994-df64-4e06-a803-98f55d3a37b2",
+    "date": "2027-01-03",
+    "seq": 1795818266200
+   },
+   {
+    "type": "seance",
+    "min": 21,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": true,
+    "id": "d57a84d8-800f-45b6-8391-b7e6cf79667a",
+    "date": "2027-01-03",
+    "seq": 1795818266201
+   },
+   {
+    "type": "blessure",
+    "zone": "genou",
+    "id": "e6142f7c-0099-47d1-ab8d-0a6871c70bb1",
+    "date": "2027-01-04",
+    "seq": 1795818266202
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 4,
+    "gene": 1,
+    "soiree": true,
+    "id": "d57d9288-b9d5-4cbc-b257-27269bc0c6cc",
+    "date": "2027-01-04",
+    "seq": 1795818266203
+   },
+   {
+    "type": "seance",
+    "min": 31,
+    "ressenti": "normal",
+    "coches": [
+     "pieds",
+     "gainage",
+     "pousser"
+    ],
+    "adaptee": true,
+    "id": "0bf8c405-2aa3-454a-85bc-493a9159fb03",
+    "date": "2027-01-04",
+    "seq": 1795818266204
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 2,
+    "gene": 3,
+    "soiree": false,
+    "id": "ff3eb898-a14e-489e-b572-46d6fa28c77f",
+    "date": "2027-01-05",
+    "seq": 1795818266205
+   },
+   {
+    "type": "seance",
+    "min": 40,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "01587cd7-6930-482c-acc9-4a4f95e8ebf5",
+    "date": "2027-01-05",
+    "seq": 1795818266206
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 2,
+    "gene": 1,
+    "soiree": false,
+    "id": "2eaf1f64-c0a7-4c77-baff-564234c4985c",
+    "date": "2027-01-06",
+    "seq": 1795818266207
+   },
+   {
+    "type": "pasAujourdhui",
+    "id": "92008469-4222-43f4-8672-aebe154f101b",
+    "date": "2027-01-06",
+    "seq": 1795818266208
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 4,
+    "soiree": false,
+    "id": "1b15d987-1ee1-4e81-8566-dea441f26343",
+    "date": "2027-01-07",
+    "seq": 1795818266209
+   },
+   {
+    "type": "seance",
+    "min": 31,
+    "ressenti": "normal",
+    "coches": [
+     "charniere",
+     "pieds",
+     "gainage"
+    ],
+    "adaptee": true,
+    "id": "b5035732-9ed6-41be-91e2-d1bc4c676903",
+    "date": "2027-01-07",
+    "seq": 1795818266210
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 5,
+    "gene": 2,
+    "soiree": true,
+    "id": "64e5a7bc-f9f0-4bb7-8d7e-5e03802f41b9",
+    "date": "2027-01-08",
+    "seq": 1795818266211
+   },
+   {
+    "type": "meteo",
+    "sommeil": 5,
+    "energie": 2,
+    "gene": 1,
+    "soiree": true,
+    "id": "638ba5a4-5e39-4654-ab40-fa6d52fc4e89",
+    "date": "2027-01-09",
+    "seq": 1795818266212
+   },
+   {
+    "type": "seance",
+    "min": 64,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": true,
+    "id": "738180d5-f0e6-47fa-9049-21505e3b54b0",
+    "date": "2027-01-09",
+    "seq": 1795818266213
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 2,
+    "gene": 4,
+    "soiree": false,
+    "id": "85748644-463b-480c-b6c4-e8293d5618b3",
+    "date": "2027-01-10",
+    "seq": 1795818266214
+   },
+   {
+    "type": "pasAujourdhui",
+    "id": "b3a6de8e-c27c-4995-8aa6-621a478cd887",
+    "date": "2027-01-10",
+    "seq": 1795818266215
+   },
+   {
+    "type": "blessure",
+    "zone": "",
+    "id": "6a3cf0de-41b2-4d13-b4ac-3f8a872d5be2",
+    "date": "2027-01-11",
+    "seq": 1795818266216
+   },
+   {
+    "type": "voyage",
+    "actif": true,
+    "id": "e9f4fa99-2b4d-44f5-815c-6235eb983d4d",
+    "date": "2027-01-11",
+    "seq": 1795818266217
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "47eb71ca-8b8b-486a-a37f-67f44b15ec58",
+    "date": "2027-01-11",
+    "seq": 1795818266218
+   },
+   {
+    "type": "seance",
+    "min": 45,
+    "ressenti": "normal",
+    "coches": [
+     "squat",
+     "charniere",
+     "genou",
+     "pieds",
+     "gainage",
+     "tirer",
+     "pousser",
+     "epaules"
+    ],
+    "adaptee": false,
+    "id": "57d82fe0-31dc-4117-a4ed-0038b0d76de1",
+    "date": "2027-01-11",
+    "seq": 1795818266219
+   },
+   {
+    "type": "libre",
+    "activite": "velotaf",
+    "min": 15,
+    "jours": 1,
+    "ressenti": "normal",
+    "remplace": false,
+    "id": "9b5dea1e-7b6d-4f68-b143-5f1ac7fb67dd",
+    "date": "2027-01-11",
+    "seq": 1795818266220
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "81a75fa2-5f30-4f00-814e-39c6947ce363",
+    "date": "2027-01-12",
+    "seq": 1795818266221
+   },
+   {
+    "type": "seance",
+    "min": 40,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "8a1af81c-01d1-412d-86ec-12bf9a262049",
+    "date": "2027-01-12",
+    "seq": 1795818266222
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "a2c30921-84b2-4cec-8e3b-3ddacd8bf4b3",
+    "date": "2027-01-13",
+    "seq": 1795818266223
+   },
+   {
+    "type": "seance",
+    "min": 32,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "90bbe318-cd45-42a9-926b-af490c8b9a41",
+    "date": "2027-01-13",
+    "seq": 1795818266224
+   },
+   {
+    "type": "libre",
+    "activite": "velotaf",
+    "min": 15,
+    "jours": 1,
+    "ressenti": "normal",
+    "remplace": false,
+    "id": "e2b1bf0f-0add-4738-961f-0071f190d4e1",
+    "date": "2027-01-13",
+    "seq": 1795818266225
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "80c1d5a6-3252-4459-8db5-b8a339da4836",
+    "date": "2027-01-14",
+    "seq": 1795818266226
+   },
+   {
+    "type": "seance",
+    "min": 45,
+    "ressenti": "normal",
+    "coches": [
+     "squat",
+     "charniere",
+     "genou",
+     "pieds",
+     "gainage",
+     "tirer",
+     "pousser",
+     "epaules"
+    ],
+    "adaptee": false,
+    "id": "f37c27b5-fee3-4900-937a-1dc059fbef58",
+    "date": "2027-01-14",
+    "seq": 1795818266227
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "b3eda694-bdb5-4182-8625-04b9bba9dd68",
+    "date": "2027-01-15",
+    "seq": 1795818266228
+   },
+   {
+    "type": "libre",
+    "activite": "velotaf",
+    "min": 15,
+    "jours": 1,
+    "ressenti": "normal",
+    "remplace": false,
+    "id": "a2a298cb-259e-483b-8403-e725b040414d",
+    "date": "2027-01-15",
+    "seq": 1795818266229
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "19e8b12e-e8a5-4fcd-b34f-eacafa229884",
+    "date": "2027-01-16",
+    "seq": 1795818266230
+   },
+   {
+    "type": "seance",
+    "min": 120,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "3fd8ff87-593c-4574-adf0-69061a89ebda",
+    "date": "2027-01-16",
+    "seq": 1795818266231
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 1,
+    "soiree": false,
+    "id": "606f9e93-a594-456a-886a-54e6b0c61ffc",
+    "date": "2027-01-17",
+    "seq": 1795818266232
+   },
+   {
+    "type": "seance",
+    "min": 21,
+    "ressenti": "normal",
+    "coches": [
+     "mobilite",
+     "equilibre"
+    ],
+    "adaptee": false,
+    "id": "9c6a97d6-02b0-4aeb-9cb7-5a7a97779bfd",
+    "date": "2027-01-17",
+    "seq": 1795818266233
+   },
+   {
+    "type": "voyage",
+    "actif": false,
+    "id": "1e98d9d6-e400-49f7-aef2-dd6c9b69b2db",
+    "date": "2027-01-18",
+    "seq": 1795818266234
+   },
+   {
+    "type": "libre",
+    "activite": "rando",
+    "min": 480,
+    "jours": 2,
+    "km": 28,
+    "dp": 900,
+    "sac": 8,
+    "ressenti": "normal",
+    "remplace": true,
+    "id": "a7a29c41-a35c-413e-aae1-d720bb494799",
+    "date": "2027-01-18",
+    "seq": 1795818266235
+   },
+   {
+    "type": "modificateur",
+    "semaine": 6,
+    "modif": "silence",
+    "id": "fb6e7824-e4d5-4c68-9d18-c03754badbd9",
+    "date": "2027-01-18",
+    "seq": 1795818266236
+   },
+   {
+    "type": "boss",
+    "valeurs": {
+     "endu": 4.2,
+     "portage": 18,
+     "force": 25,
+     "gainage": 40,
+     "mobi": 8
+    },
+    "id": "3f713ee7-c249-4136-a095-3574c94a3c02",
+    "date": "2027-01-18",
+    "seq": 1795818266237
+   },
+   {
+    "type": "ajustementNiveau",
+    "famille": "tirer",
+    "delta": 1,
+    "id": "72ab26b2-1748-4411-8e89-ff3d68f66b45",
+    "date": "2027-01-18",
+    "seq": 1795818266238
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 5,
+    "gene": 1,
+    "soiree": false,
+    "id": "b9bcf33e-042a-4ad9-b9a7-3a27811efa6c",
+    "date": "2027-01-18",
+    "seq": 1795818266239
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 3,
+    "soiree": false,
+    "id": "6cd51538-8ef0-45ba-8da6-3995fd0dfa30",
+    "date": "2027-01-19",
+    "seq": 1795818266240
+   },
+   {
+    "type": "pasAujourdhui",
+    "id": "0e5fe6a8-f918-4efb-9409-1ebeb886a33f",
+    "date": "2027-01-19",
+    "seq": 1795818266241
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 2,
+    "gene": 0,
+    "soiree": false,
+    "id": "579960a5-45e5-478c-93af-df43a7ae4bb6",
+    "date": "2027-01-20",
+    "seq": 1795818266242
+   },
+   {
+    "type": "pasAujourdhui",
+    "id": "780e0f0b-8dc9-42f2-8241-8c96bf9248a5",
+    "date": "2027-01-20",
+    "seq": 1795818266243
+   },
+   {
+    "type": "meteo",
+    "sommeil": 5,
+    "energie": 2,
+    "gene": 2,
+    "soiree": false,
+    "id": "4d441ab1-9bb0-42b4-b95f-13f301dc78b3",
+    "date": "2027-01-21",
+    "seq": 1795818266244
+   },
+   {
+    "type": "seance",
+    "min": 22,
+    "ressenti": "normal",
+    "coches": [
+     "charniere",
+     "pieds",
+     "tirer",
+     "pousser"
+    ],
+    "adaptee": false,
+    "id": "89be8dbb-e108-497f-8ff1-695493c3e987",
+    "date": "2027-01-21",
+    "seq": 1795818266245
+   },
+   {
+    "type": "meteo",
+    "sommeil": 5,
+    "energie": 4,
+    "gene": 0,
+    "soiree": false,
+    "id": "6cc69b54-434d-424b-ba2f-84b96e6f7faf",
+    "date": "2027-01-22",
+    "seq": 1795818266246
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 4,
+    "gene": 2,
+    "soiree": false,
+    "id": "4dc94e6f-d480-4894-ac39-19e243da05b5",
+    "date": "2027-01-23",
+    "seq": 1795818266247
+   },
+   {
+    "type": "seance",
+    "min": 88,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "3e6c5445-45aa-43ae-b49d-4256ab59c107",
+    "date": "2027-01-23",
+    "seq": 1795818266248
+   },
+   {
+    "type": "meteo",
+    "sommeil": 3,
+    "energie": 3,
+    "gene": 2,
+    "soiree": false,
+    "id": "a838e668-e8c1-4a9e-8704-02d14f624e08",
+    "date": "2027-01-24",
+    "seq": 1795818266249
+   },
+   {
+    "type": "pasAujourdhui",
+    "id": "7c5d2260-c658-40e8-912e-97444ee29dba",
+    "date": "2027-01-24",
+    "seq": 1795818266250
+   },
+   {
+    "type": "meteo",
+    "sommeil": 2,
+    "energie": 5,
+    "gene": 3,
+    "soiree": false,
+    "id": "73cfab83-cbce-4584-a40a-8b25a60a25e7",
+    "date": "2027-01-25",
+    "seq": 1795818266251
+   },
+   {
+    "type": "seance",
+    "min": 45,
+    "ressenti": "normal",
+    "coches": [
+     "charniere",
+     "genou",
+     "gainage",
+     "pousser"
+    ],
+    "adaptee": false,
+    "id": "29f2d235-ea0a-4e7a-ab91-58d09c153bc5",
+    "date": "2027-01-25",
+    "seq": 1795818266252
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 2,
+    "gene": 0,
+    "soiree": false,
+    "id": "da033e68-bcf0-473d-aca0-4c0fba1adaa0",
+    "date": "2027-01-26",
+    "seq": 1795818266253
+   },
+   {
+    "type": "seance",
+    "min": 40,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": false,
+    "id": "e18bd0bb-7fd5-4490-8c12-573be829b0cb",
+    "date": "2027-01-26",
+    "seq": 1795818266254
+   },
+   {
+    "type": "meteo",
+    "sommeil": 4,
+    "energie": 3,
+    "gene": 2,
+    "soiree": true,
+    "id": "917e4e05-9f0b-4d0b-a090-a6a2d6f9992f",
+    "date": "2027-01-27",
+    "seq": 1795818266255
+   },
+   {
+    "type": "seance",
+    "min": 25,
+    "ressenti": "normal",
+    "coches": [],
+    "adaptee": true,
+    "id": "3124bdaf-5972-4a09-b269-c6cbc3bf8268",
+    "date": "2027-01-27",
+    "seq": 1795818266256
+   }
+  ],
+  "reglages": {
+   "dernierExport": "2027-01-15"
+  }
+ }
+}

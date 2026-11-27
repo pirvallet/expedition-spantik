@@ -1,0 +1,995 @@
+{
+  "_lisezmoi": "Règles du jeu extraites du prototype validé le 27 nov. 2026. Toute la logique de réglage vit ici : modifier ce fichier ne doit jamais demander de toucher au code. Les clés ajoutées le 27 nov. 2026 reprennent des valeurs qui étaient écrites en dur dans le prototype, sans les changer.",
+  "debut": "2026-11-30",
+  "poidsKg": 75,
+  "reussitesParNiveau": 9,
+  "reussitesParPalier": 3,
+  "jauge": {
+    "fenetreAigueJours": 7,
+    "fenetreChroniqueJours": 28,
+    "calibrageJours": 21,
+    "zones": {
+      "basSous": 0.8,
+      "orangeAuDessus": 1.3,
+      "rougeAuDessus": 1.5
+    },
+    "allegementZoneRouge": 0.3
+  },
+  "progression": {
+    "semaineAuCampToutesLes": 4,
+    "reductionSemaineAuCamp": 0.3,
+    "hausseMaxCourseParSemaine": 0.1,
+    "bonusSurplusMax": 0.2,
+    "plafondSeancesDuresParSemaine": 2,
+    "dureesProgressives": {
+      "course": {
+        "base": 20,
+        "parSemaineDeChapitre": 2,
+        "max": {
+          "chapitre2": 60,
+          "autres": 45
+        }
+      },
+      "courseDure": {
+        "base": 35,
+        "parSemaine": 1,
+        "max": 55
+      },
+      "sortieLongue": {
+        "base": 60,
+        "parSemaine": 8,
+        "max": 210
+      },
+      "portage": {
+        "base": 90,
+        "parSemaine": 5,
+        "max": 180
+      }
+    },
+    "plafondAvanceeCarte": 1.2,
+    "changementsDates": [
+      {
+        "chapitre": 1,
+        "aPartirDu": "2027-01-04",
+        "jourSemaine": 2,
+        "type": "course",
+        "note": "En alternance marche-course, sans jamais forcer"
+      }
+    ],
+    "portageLourd": {
+      "type": "portage",
+      "aPartirDuChapitre": 4,
+      "intensite": "dur"
+    },
+    "versionFacileAuPlafond": {
+      "courseDure": {
+        "type": "course",
+        "dureeMinimum": 25
+      }
+    },
+    "durGroupe": {
+      "_note": "Avertissement validé le 27 nov. 2026 : signalé, jamais bloqué",
+      "renfoInterditLaVeilleDe": [
+        "courseDure",
+        "sortieLongue"
+      ]
+    },
+    "remplacementEscalade": {
+      "remplace": "renfo2",
+      "par": "escalade"
+    }
+  },
+  "meteo": {
+    "score": "sommeil(1-5) + énergie(1-5) - 3 si gêne > 3/10 - 2 si soirée la veille",
+    "seuils": [
+      {
+        "min": 8,
+        "nom": "Grand beau",
+        "facteur": 1,
+        "versionAdaptee": false
+      },
+      {
+        "min": 6,
+        "nom": "Variable",
+        "facteur": 0.9,
+        "versionAdaptee": false
+      },
+      {
+        "min": 4,
+        "nom": "Mauvais temps",
+        "facteur": 0.7,
+        "versionAdaptee": true
+      },
+      {
+        "min": -99,
+        "nom": "Tempête",
+        "facteur": 0.5,
+        "remplacement": {
+          "type": "mobilite",
+          "nom": "Mobilité douce",
+          "min": 15
+        },
+        "versionAdaptee": true
+      }
+    ],
+    "bonusDecisionAlpiniste": 15,
+    "penaliteGene": 3,
+    "penaliteSoiree": 2
+  },
+  "points": {
+    "chargeDivisePar": 10,
+    "nouveaute": 10,
+    "palier": 20,
+    "niveauMaitrise": 50,
+    "modificateurReleve": 20,
+    "bossVaincu": 200,
+    "bossVaincuSi": "au moins 3 tests sur 5 en progrès"
+  },
+  "bossToutesLesSemaines": 6,
+  "chapitres": [
+    {
+      "id": 1,
+      "name": "Fondations",
+      "from": "2026-11-30",
+      "to": "2027-02-28"
+    },
+    {
+      "id": 2,
+      "name": "Le col",
+      "from": "2027-03-01",
+      "to": "2027-09-30"
+    },
+    {
+      "id": 3,
+      "name": "Le bivouac",
+      "from": "2027-10-01",
+      "to": "2027-10-31"
+    },
+    {
+      "id": 4,
+      "name": "La montagne",
+      "from": "2027-11-01",
+      "to": "2028-03-31"
+    },
+    {
+      "id": 5,
+      "name": "L'approche",
+      "from": "2028-04-01",
+      "to": "2028-06-30"
+    }
+  ],
+  "semainesTypes": {
+    "1": [
+      "renfo1",
+      "velo",
+      "mobilite",
+      "renfo2",
+      "repos",
+      "portage",
+      "mobLongue"
+    ],
+    "2": [
+      "course",
+      "courseDure",
+      "renfo1",
+      "repos",
+      "mobilite",
+      "sortieLongue",
+      "renfo2"
+    ],
+    "3": [
+      "mobilite",
+      "velo",
+      "renfo1",
+      "repos",
+      "escalade",
+      "portage",
+      "repos"
+    ],
+    "4": [
+      "course",
+      "courseDure",
+      "renfo1",
+      "repos",
+      "escalade",
+      "portage",
+      "renfo2"
+    ],
+    "5": [
+      "course",
+      "courseDure",
+      "renfo1",
+      "repos",
+      "escalade",
+      "portage",
+      "renfo2"
+    ]
+  },
+  "typesDeSeance": {
+    "renfo1": {
+      "name": "Renfo corps entier 1",
+      "min": 45,
+      "met": 5,
+      "mode": "fixed",
+      "kind": "renfo",
+      "block": "F",
+      "int": "modere",
+      "zones": []
+    },
+    "renfo2": {
+      "name": "Renfo corps entier 2",
+      "min": 45,
+      "met": 5,
+      "mode": "fixed",
+      "kind": "renfo",
+      "block": "F",
+      "int": "modere",
+      "zones": []
+    },
+    "mobilite": {
+      "name": "Mobilité",
+      "min": 15,
+      "met": 2.3,
+      "mode": "fixed",
+      "kind": "renfo",
+      "block": "M",
+      "int": "facile",
+      "zones": []
+    },
+    "mobLongue": {
+      "name": "Mobilité longue",
+      "min": 30,
+      "met": 2.3,
+      "mode": "fixed",
+      "kind": "renfo",
+      "block": "M",
+      "int": "facile",
+      "zones": []
+    },
+    "velo": {
+      "name": "Vélo facile",
+      "min": 40,
+      "met": 6.8,
+      "mode": "fixed",
+      "kind": "cardio",
+      "int": "facile",
+      "zones": []
+    },
+    "portage": {
+      "name": "Sortie Portage",
+      "min": 90,
+      "met": 4.5,
+      "mode": "walk",
+      "sac": 10,
+      "kind": "cardio",
+      "int": "facile",
+      "zones": [
+        "genou",
+        "dos"
+      ]
+    },
+    "course": {
+      "name": "Course facile",
+      "min": 20,
+      "met": 6.5,
+      "mode": "run",
+      "kind": "cardio",
+      "int": "facile",
+      "zones": [
+        "genou"
+      ]
+    },
+    "courseDure": {
+      "name": "Course dure",
+      "min": 35,
+      "met": 9.5,
+      "mode": "run",
+      "kind": "cardio",
+      "int": "dur",
+      "zones": [
+        "genou"
+      ],
+      "desc": "10 min d'échauffement, puis 4 à 6 × 3 min soutenues avec 2 min de récupération, ou 20 min en tempo"
+    },
+    "sortieLongue": {
+      "name": "Sortie longue",
+      "min": 60,
+      "met": 8,
+      "mode": "run",
+      "kind": "cardio",
+      "int": "facile",
+      "zones": [
+        "genou"
+      ]
+    },
+    "escalade": {
+      "name": "Escalade à Arkose",
+      "min": 90,
+      "met": 4.5,
+      "mode": "fixed",
+      "kind": "cardio",
+      "int": "modere",
+      "zones": [
+        "epaule"
+      ]
+    },
+    "repos": {
+      "name": "Repos",
+      "min": 0,
+      "met": 0,
+      "mode": "fixed",
+      "kind": "repos",
+      "int": "facile",
+      "zones": []
+    }
+  },
+  "intensites": {
+    "facile": [
+      "Facile",
+      "tu peux tenir une conversation",
+      "var(--good)"
+    ],
+    "modere": [
+      "Modéré",
+      "effort soutenu mais contrôlé",
+      "var(--warn)"
+    ],
+    "dur": [
+      "Dur",
+      "tu ne peux dire que quelques mots",
+      "var(--bad)"
+    ]
+  },
+  "ressenti": {
+    "facile": [
+      0.9,
+      "Facile"
+    ],
+    "normal": [
+      1,
+      "Normal"
+    ],
+    "dur": [
+      1.15,
+      "Dur"
+    ]
+  },
+  "seancesHorsProgramme": [
+    {
+      "id": "velotaf",
+      "nom": "Vélo-taf",
+      "met": 6.8,
+      "mode": "fixed"
+    },
+    {
+      "id": "dynamo",
+      "nom": "Dynamo cycling",
+      "met": 9,
+      "mode": "fixed"
+    },
+    {
+      "id": "velo",
+      "nom": "Sortie vélo tranquille",
+      "met": 7,
+      "mode": "fixed"
+    },
+    {
+      "id": "velorapide",
+      "nom": "Sortie vélo rapide (22 km/h et plus)",
+      "met": 10,
+      "mode": "fixed"
+    },
+    {
+      "id": "rando",
+      "nom": "Randonnée",
+      "met": 4.5,
+      "mode": "walk"
+    },
+    {
+      "id": "escalade",
+      "nom": "Escalade (séance en salle)",
+      "met": 4.5,
+      "mode": "fixed"
+    },
+    {
+      "id": "course",
+      "nom": "Course",
+      "met": 8,
+      "mode": "run"
+    },
+    {
+      "id": "renfo",
+      "nom": "Renfo libre",
+      "met": 5,
+      "mode": "fixed"
+    },
+    {
+      "id": "skirando",
+      "nom": "Ski de rando",
+      "met": 5.5,
+      "mode": "walk"
+    },
+    {
+      "id": "autre",
+      "nom": "Autre activité",
+      "met": 5,
+      "mode": "fixed"
+    }
+  ],
+  "familles": [
+    {
+      "id": "squat",
+      "nom": "Squat",
+      "bloc": "A",
+      "zoneSollicitee": "genou",
+      "niveaux": [
+        {
+          "nom": "Squat au poids du corps",
+          "cible": "3 × 15",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Goblet squat",
+          "cible": "3 × 10",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Fente bulgare",
+          "cible": "3 × 8 par jambe",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Step-down lent",
+          "cible": "3 × 8 par jambe",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Pistol assisté",
+          "cible": "3 × 5 par jambe",
+          "poidsDuCorps": true
+        }
+      ]
+    },
+    {
+      "id": "charniere",
+      "nom": "Charnière de hanche",
+      "bloc": "A",
+      "zoneSollicitee": "dos",
+      "niveaux": [
+        {
+          "nom": "Pont fessier",
+          "cible": "3 × 15",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Hip thrust unilatéral",
+          "cible": "3 × 10 par jambe",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Soulevé de terre roumain KB",
+          "cible": "3 × 10",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Roumain unilatéral",
+          "cible": "3 × 8 par jambe",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Swing KB",
+          "cible": "4 × 15",
+          "poidsDuCorps": false
+        }
+      ]
+    },
+    {
+      "id": "genou",
+      "nom": "Genou et tendons",
+      "bloc": "A",
+      "zoneSollicitee": "genou",
+      "niveaux": [
+        {
+          "nom": "Chaise contre le mur",
+          "cible": "3 × 45 s",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Spanish squat à l'élastique",
+          "cible": "3 × 45 s",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Step-down excentrique",
+          "cible": "3 × 8 par jambe",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Nordic curl assisté",
+          "cible": "3 × 5",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Petits sauts",
+          "cible": "3 × 20",
+          "poidsDuCorps": true
+        }
+      ]
+    },
+    {
+      "id": "pieds",
+      "nom": "Pieds et chevilles",
+      "bloc": "A",
+      "zoneSollicitee": "",
+      "niveaux": [
+        {
+          "nom": "Mollets debout",
+          "cible": "3 × 20",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Mollets sur une jambe",
+          "cible": "3 × 15 par jambe",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Mollets excentriques sur marche",
+          "cible": "3 × 12 par jambe",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Releveurs du pied",
+          "cible": "3 × 20",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Corde à sauter",
+          "cible": "5 × 1 min",
+          "poidsDuCorps": false
+        }
+      ]
+    },
+    {
+      "id": "gainage",
+      "nom": "Gainage",
+      "bloc": "B",
+      "zoneSollicitee": "dos",
+      "niveaux": [
+        {
+          "nom": "Dead bug",
+          "cible": "3 × 10",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Bird dog",
+          "cible": "3 × 10 par côté",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Pallof press",
+          "cible": "3 × 10 par côté",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Planche latérale dynamique",
+          "cible": "3 × 10 par côté",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Port de valise lourd",
+          "cible": "4 × 30 m par côté",
+          "poidsDuCorps": false
+        }
+      ]
+    },
+    {
+      "id": "tirer",
+      "nom": "Tirer",
+      "bloc": "B",
+      "zoneSollicitee": "epaule",
+      "niveaux": [
+        {
+          "nom": "Rowing à l'élastique",
+          "cible": "3 × 12",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Rowing KB",
+          "cible": "3 × 10 par bras",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Tractions assistées",
+          "cible": "3 × 6",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Tractions",
+          "cible": "3 × 5",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Tractions lestées",
+          "cible": "3 × 5",
+          "poidsDuCorps": false
+        }
+      ]
+    },
+    {
+      "id": "pousser",
+      "nom": "Pousser",
+      "bloc": "B",
+      "zoneSollicitee": "epaule",
+      "niveaux": [
+        {
+          "nom": "Pompes inclinées",
+          "cible": "3 × 12",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Pompes",
+          "cible": "3 × 10",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Pompes déclinées",
+          "cible": "3 × 10",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Pompes archer",
+          "cible": "3 × 6 par côté",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Pompes sur un bras assistées",
+          "cible": "3 × 4 par côté",
+          "poidsDuCorps": true
+        }
+      ]
+    },
+    {
+      "id": "epaules",
+      "nom": "Épaules et haut du dos",
+      "bloc": "B",
+      "zoneSollicitee": "epaule",
+      "niveaux": [
+        {
+          "nom": "Y-T-W allongé",
+          "cible": "3 × 8",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Face pull à l'élastique",
+          "cible": "3 × 15",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Développé KB sur un bras",
+          "cible": "3 × 8 par bras",
+          "poidsDuCorps": false
+        },
+        {
+          "nom": "Pompes pike",
+          "cible": "3 × 8",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Turkish get-up",
+          "cible": "3 × 2 par côté",
+          "poidsDuCorps": false
+        }
+      ]
+    },
+    {
+      "id": "mobilite",
+      "nom": "Mobilité du dos et des hanches",
+      "bloc": "M",
+      "zoneSollicitee": "",
+      "niveaux": [
+        {
+          "nom": "Chat-vache et respiration",
+          "cible": "2 min",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Hanches en 90/90",
+          "cible": "2 × 6 par côté",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Fente avec rotation du buste",
+          "cible": "2 × 6 par côté",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Squat cosaque",
+          "cible": "2 × 6 par côté",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Flow complet",
+          "cible": "15 min",
+          "poidsDuCorps": true
+        }
+      ]
+    },
+    {
+      "id": "equilibre",
+      "nom": "Équilibre",
+      "bloc": "M",
+      "zoneSollicitee": "genou",
+      "niveaux": [
+        {
+          "nom": "Appui sur une jambe",
+          "cible": "3 × 30 s par jambe",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Une jambe, yeux fermés",
+          "cible": "3 × 30 s par jambe",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Une jambe sur coussin instable",
+          "cible": "3 × 30 s par jambe",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Roumain sur une jambe, lent",
+          "cible": "3 × 6 par jambe",
+          "poidsDuCorps": true
+        },
+        {
+          "nom": "Parcours d'équilibre",
+          "cible": "10 min",
+          "poidsDuCorps": true
+        }
+      ]
+    }
+  ],
+  "etapesCarte": [
+    {
+      "nom": "Islamabad",
+      "jour": 0
+    },
+    {
+      "nom": "Karakoram Highway, Besham",
+      "jour": 91
+    },
+    {
+      "nom": "Chilas",
+      "jour": 180
+    },
+    {
+      "nom": "Skardu",
+      "jour": 300
+    },
+    {
+      "nom": "Shigar",
+      "jour": 335
+    },
+    {
+      "nom": "Arandu",
+      "jour": 400
+    },
+    {
+      "nom": "Glacier de Chogo Lungma",
+      "jour": 460
+    },
+    {
+      "nom": "Camp de base",
+      "jour": 500
+    },
+    {
+      "nom": "Camp 1",
+      "jour": 530
+    },
+    {
+      "nom": "Camp 2",
+      "jour": 550
+    },
+    {
+      "nom": "Camp 3",
+      "jour": 565
+    },
+    {
+      "nom": "Sommet du Spantik, 7 027 m",
+      "jour": 575
+    }
+  ],
+  "modificateurs": [
+    {
+      "id": "tempete",
+      "nom": "Tempête",
+      "description": "Une séance dehors sous la pluie"
+    },
+    {
+      "id": "portage",
+      "nom": "Portage",
+      "description": "Une séance avec le sac lesté"
+    },
+    {
+      "id": "nuit",
+      "nom": "Nuit polaire",
+      "description": "Une séance avant 7 h ou après 21 h"
+    },
+    {
+      "id": "terrain",
+      "nom": "Terrain inconnu",
+      "description": "Un lieu jamais visité : Meudon, Montmartre, Fontainebleau"
+    },
+    {
+      "id": "silence",
+      "nom": "Silence radio",
+      "description": "Une sortie sans musique ni podcast"
+    },
+    {
+      "id": "legere",
+      "nom": "Expédition légère",
+      "description": "Une séance courte et intense de 20 min"
+    }
+  ],
+  "testsBoss": [
+    {
+      "id": "endu",
+      "nom": "Endurance",
+      "unite": "km parcourus en 30 min"
+    },
+    {
+      "id": "portage",
+      "nom": "Portage",
+      "unite": "étages montés en 20 min avec 10 kg"
+    },
+    {
+      "id": "force",
+      "nom": "Force",
+      "unite": "répétitions de squat au niveau en cours"
+    },
+    {
+      "id": "gainage",
+      "nom": "Gainage",
+      "unite": "secondes de planche latérale"
+    },
+    {
+      "id": "mobi",
+      "nom": "Mobilité",
+      "unite": "cm au test genou-mur"
+    }
+  ],
+  "grades": [
+    {
+      "aPartirDe": 0,
+      "nom": "Randonneur"
+    },
+    {
+      "aPartirDe": 10,
+      "nom": "Trekkeur"
+    },
+    {
+      "aPartirDe": 22,
+      "nom": "Alpiniste"
+    },
+    {
+      "aPartirDe": 36,
+      "nom": "Himalayiste"
+    }
+  ],
+  "calculMET": {
+    "source": "Compendium of Physical Activities 2024 (pacompendium.com) + équations ACSM",
+    "marche": "MET = (0.1 × v × 1.3 + 1.8 × D+/min + 3.5) / 3.5, v en m/min ; × (poids + sac) / poids",
+    "course": "MET = (0.2 × v + 0.9 × D+/min + 3.5) / 3.5 ; sous 134 m/min, formule de marche sans majoration",
+    "sansDistance": "MET de base du type + composante de dénivelé",
+    "kcal": "MET × poids × heures"
+  },
+  "cols": {
+    "principe": "Passage obligé : le volume amène au pied du col, seul le test validé le fait franchir. Un test validé fait avancer jusqu'à son étape.",
+    "fraicheurSemainesAvantDepart": 10,
+    "depart": "2028-06-01",
+    "liste": [
+      {
+        "etape": "Karakoram Highway, Besham",
+        "test": [
+          "45 min de marche-course sans douleur",
+          "1 h 30 de portage à 10 kg avec escaliers",
+          "Niveau 2 atteint dans toutes les familles de renfo"
+        ],
+        "frais": false
+      },
+      {
+        "etape": "Chilas",
+        "test": [
+          "10 km en continu à allure facile"
+        ],
+        "frais": false
+      },
+      {
+        "etape": "Skardu",
+        "test": [
+          "Semi-marathon en solo",
+          "Sortie longue d'environ 30 km en restant à l'aise",
+          "Boss : le marathon"
+        ],
+        "frais": false
+      },
+      {
+        "etape": "Arandu",
+        "test": [
+          "1 000 m de dénivelé avec 15 kg en 3 h environ"
+        ],
+        "frais": false
+      },
+      {
+        "etape": "Glacier de Chogo Lungma",
+        "test": [
+          "Deux grosses journées de montagne d'affilée avec sac"
+        ],
+        "frais": false
+      },
+      {
+        "etape": "Camp de base",
+        "test": [
+          "Course alpine sur glacier avec crampons et corde"
+        ],
+        "frais": false
+      },
+      {
+        "etape": "Camp 1",
+        "test": [
+          "Sortie au-dessus de 4 000 m"
+        ],
+        "frais": true
+      },
+      {
+        "etape": "Sommet du Spantik, 7 027 m",
+        "test": [
+          "Très longue journée d'effort continu simulant le jour du sommet",
+          "Tous les tests frais encore valides"
+        ],
+        "frais": true
+      }
+    ]
+  },
+  "geneMaxPourReussite": 3,
+  "paliers": {
+    "_note": "Ajout validé le 27 nov. 2026 : palier 1 = cible, palier 2 et 3 = un peu plus",
+    "repetitions": [
+      0,
+      2,
+      4
+    ],
+    "secondes": [
+      0,
+      10,
+      20
+    ],
+    "minutes": [
+      0,
+      1,
+      2
+    ],
+    "metres": [
+      0,
+      5,
+      10
+    ],
+    "seriesCorpsEntier": 2
+  },
+  "zones": {
+    "": "Aucune",
+    "genou": "Genou",
+    "dos": "Dos",
+    "epaule": "Épaule"
+  },
+  "blessure": {
+    "remplacement": "velo",
+    "dureeMinimum": 30,
+    "facteurDuree": 0.8,
+    "reculNiveauxALaReprise": 1,
+    "_note": "Reprise validée le 27 nov. 2026 : un niveau plus bas pour les familles mises en pause, réussites remises à zéro"
+  },
+  "sauvegarde": {
+    "rappelExportJours": 30,
+    "copiesAutomatiquesGardees": 5
+  }
+}

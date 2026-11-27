@@ -1,0 +1,73 @@
+{
+  "_lisezmoi": "Fiches d'exercice : une par niveau, dans l'ordre de regles.json. « images » renvoie aux photos de Free Exercise DB (domaine public) copiées dans public/exercices ; « silhouette » à un schéma dessiné quand l'exercice n'y figure pas.",
+  "squat": [
+    { "images": "Bodyweight_Squat", "points": ["Pieds largeur d'épaules, pointes légèrement ouvertes", "Descends en poussant les fesses vers l'arrière, poitrine fière", "Genoux dans l'axe des pieds, talons au sol"], "erreur": "Laisser les genoux rentrer vers l'intérieur à la remontée" },
+    { "images": "Goblet_Squat", "points": ["Kettlebell tenue contre la poitrine, coudes vers le bas", "Descends entre tes jambes, dos long", "Pousse le sol avec tout le pied pour remonter"], "erreur": "Arrondir le bas du dos en bas du mouvement : arrête la descente avant" },
+    { "images": "Split_Squats", "points": ["Pied arrière posé sur une chaise ou un banc", "Descends droit vers le bas, buste légèrement penché", "Le genou avant reste au-dessus du pied"], "erreur": "Pied avant trop près du banc : le genou part loin devant et force" },
+    { "silhouette": "stepDown", "points": ["Debout sur une marche, une jambe dans le vide", "Descends en 3 secondes jusqu'à effleurer le sol du talon", "Bassin bien horizontal, genou dans l'axe du 2e orteil"], "erreur": "Le genou qui plonge vers l'intérieur : réduis la hauteur de la marche" },
+    { "images": "Kettlebell_Pistol_Squat", "points": ["Tiens-toi à un montant de porte ou à une sangle", "Descends sur une jambe, l'autre tendue devant", "Ne descends que tant que le dos reste long"], "erreur": "Se laisser tomber en bas : garde le contrôle sur toute la descente" }
+  ],
+  "charniere": [
+    { "images": "Butt_Lift_Bridge", "points": ["Allongé sur le dos, pieds à plat près des fesses", "Serre les fessiers et monte le bassin", "En haut, épaules, hanches et genoux alignés"], "erreur": "Creuser le bas du dos en haut au lieu de serrer les fessiers" },
+    { "images": "Single_Leg_Glute_Bridge", "points": ["Haut du dos posé sur un canapé ou un banc", "Une jambe tendue ou repliée en l'air", "Monte le bassin bien à plat, sans le faire pivoter"], "erreur": "Pousser avec le dos : le mouvement vient de la hanche et du fessier" },
+    { "images": "Stiff-Legged_Dumbbell_Deadlift", "points": ["Kettlebell devant les cuisses, genoux légèrement fléchis", "Recule les fesses comme pour fermer une porte avec", "Dos plat du début à la fin, charge près des jambes"], "erreur": "Arrondir le dos pour aller plus bas : la descente s'arrête quand le dos ne peut plus rester plat" },
+    { "images": "Kettlebell_One-Legged_Deadlift", "points": ["Kettlebell dans la main opposée à la jambe d'appui", "Bascule le buste en tendant l'autre jambe derrière", "Bassin face au sol, sans l'ouvrir sur le côté"], "erreur": "Ouvrir la hanche de la jambe libre : le bassin doit rester horizontal" },
+    { "images": "One-Arm_Kettlebell_Swings", "points": ["La force vient d'un coup de hanche, pas des bras", "La kettlebell passe haut entre les cuisses", "En haut : debout, fessiers serrés, gainé"], "erreur": "Faire un squat au lieu d'une charnière, ou se pencher en arrière en haut" }
+  ],
+  "genou": [
+    { "silhouette": "chaiseMur", "points": ["Dos plaqué contre le mur", "Cuisses à peu près horizontales, ou plus haut si le genou proteste", "Genoux au-dessus des chevilles, respire calmement"], "erreur": "Descendre trop bas d'emblée : commence haut et allonge la durée" },
+    { "silhouette": "spanishSquat", "points": ["Élastique solide derrière les genoux, accroché à un point fixe", "Recule pour tendre l'élastique, puis descends, tibias verticaux", "Tiens la position, buste droit"], "erreur": "Laisser l'élastique trop lâche : les tibias doivent rester verticaux" },
+    { "silhouette": "stepDown", "points": ["Debout sur une marche basse", "Descends en 4 secondes, talon vers le sol", "Remonte en t'aidant de l'autre jambe si besoin"], "erreur": "Aller vite : c'est la lenteur de la descente qui renforce le tendon" },
+    { "silhouette": "nordic", "points": ["À genoux sur un coussin, chevilles bloquées sous un canapé", "Descends le buste d'un bloc, le plus lentement possible", "Rattrape-toi avec les mains, puis repousse pour remonter"], "erreur": "Casser aux hanches : genoux, hanches et épaules restent alignés" },
+    { "silhouette": "petitsSauts", "points": ["Petits sauts sur l'avant du pied, genoux souples", "Contacts courts et silencieux", "Arrête dès que l'atterrissage devient lourd"], "erreur": "Atterrir talons et genoux raides : le choc remonte dans le genou et le dos" }
+  ],
+  "pieds": [
+    { "images": "Standing_Calf_Raises", "points": ["Debout, appui léger contre un mur", "Monte haut sur la pointe des pieds", "Redescends lentement, talons au sol"], "erreur": "Rebondir en bas : garde un rythme contrôlé" },
+    { "images": "Standing_Calf_Raises", "points": ["Sur une jambe, appui léger contre un mur", "Monte le plus haut possible, sur le gros orteil", "Descends en 2 secondes"], "erreur": "Laisser la cheville partir vers l'extérieur : le poids reste sur le gros orteil" },
+    { "silhouette": "molletMarche", "points": ["Avant du pied sur le bord d'une marche", "Monte sur deux pieds, puis descends sur un seul en 3 secondes", "Va jusqu'à sentir l'étirement du mollet"], "erreur": "Descendre d'un coup : la descente lente est tout l'intérêt" },
+    { "silhouette": "releveurs", "points": ["Dos au mur, talons à 20 cm du mur", "Relève les pointes de pieds vers les tibias", "Redescends sans laisser claquer"], "erreur": "Bouger les hanches : seul le pied travaille" },
+    { "images": "Rope_Jumping", "points": ["Petits sauts sur l'avant du pied", "Corde tournée par les poignets, coudes près du corps", "Démarre doucement, une minute à la fois"], "erreur": "Sauter trop haut : 2 à 3 cm suffisent" }
+  ],
+  "gainage": [
+    { "images": "Dead_Bug", "points": ["Sur le dos, bras vers le plafond, genoux à 90°", "Bas du dos collé au sol pendant tout l'exercice", "Allonge en même temps un bras et la jambe opposée"], "erreur": "Le bas du dos qui décolle : réduis l'amplitude" },
+    { "silhouette": "birdDog", "points": ["À quatre pattes, mains sous les épaules", "Allonge un bras et la jambe opposée, à l'horizontale", "Bassin immobile, comme s'il portait un verre d'eau"], "erreur": "Lever la jambe trop haut et creuser le dos" },
+    { "images": "Pallof_Press", "points": ["Élastique accroché sur le côté, à hauteur de poitrine", "Pousse les mains devant toi et résiste à la rotation", "Tiens 2 secondes bras tendus"], "erreur": "Laisser le buste tourner vers l'élastique" },
+    { "images": "Side_Bridge", "points": ["Sur l'avant-bras, coude sous l'épaule", "Corps aligné de la tête aux pieds", "Descends et remonte la hanche sans t'affaisser"], "erreur": "Laisser la hanche tomber vers l'arrière" },
+    { "images": "Farmers_Walk", "points": ["Une charge lourde dans une seule main", "Marche droit, épaules à l'horizontale", "Buste vertical, ne te penche pas du côté opposé"], "erreur": "Se pencher pour compenser : prends moins lourd" }
+  ],
+  "tirer": [
+    { "silhouette": "rowingElastique", "points": ["Élastique accroché devant toi, à hauteur de poitrine", "Tire les coudes vers l'arrière en serrant les omoplates", "Reviens lentement"], "erreur": "Hausser les épaules vers les oreilles" },
+    { "images": "One-Arm_Kettlebell_Row", "points": ["Une main et un genou en appui sur une chaise", "Tire la kettlebell vers la hanche", "Dos plat, sans tourner le buste"], "erreur": "Tirer vers l'épaule en tournant le buste" },
+    { "images": "Band_Assisted_Pull-Up", "points": ["Élastique sous un pied ou un genou", "Tire la poitrine vers la barre", "Descends jusqu'à bras presque tendus"], "erreur": "Faire des demi-répétitions : va jusqu'en bas" },
+    { "images": "Pullups", "points": ["Prise un peu plus large que les épaules", "Commence en abaissant les épaules", "Menton au-dessus de la barre, sans balancer"], "erreur": "Se balancer pour remonter" },
+    { "images": "Weighted_Pull_Ups", "points": ["Sac à dos lesté ou ceinture de lest", "Même technique que sans charge", "Ajoute du poids par petites étapes"], "erreur": "Sacrifier l'amplitude pour la charge" }
+  ],
+  "pousser": [
+    { "images": "Incline_Push-Up", "points": ["Mains sur une table ou un plan de travail", "Corps gainé et droit", "Coudes à 45° du corps"], "erreur": "Laisser les hanches s'affaisser" },
+    { "images": "Pushups", "points": ["Mains sous les épaules", "Corps gainé, fessiers serrés", "Poitrine jusqu'à frôler le sol"], "erreur": "Coudes écartés à 90° : ils fatiguent les épaules" },
+    { "images": "Decline_Push-Up", "points": ["Pieds sur une chaise ou un canapé", "Corps parfaitement droit", "Descends en contrôle"], "erreur": "Casser la nuque pour toucher le sol" },
+    { "silhouette": "archer", "points": ["Mains très écartées", "Descends vers une main, l'autre bras reste tendu", "Alterne les côtés"], "erreur": "Faire pivoter le bassin" },
+    { "images": "Single-Arm_Push-Up", "points": ["Pieds écartés pour la stabilité", "L'autre main en appui léger sur un livre ou une marche", "Corps gainé, sans tourner"], "erreur": "Tourner le buste pour compenser" }
+  ],
+  "epaules": [
+    { "silhouette": "ytw", "points": ["Allongé sur le ventre, front sur une serviette", "Lève les bras en Y, puis en T, puis en W", "Pouces vers le plafond, épaules loin des oreilles"], "erreur": "Monter en creusant le bas du dos" },
+    { "images": "Face_Pull", "points": ["Élastique accroché à hauteur du visage", "Tire vers le front en ouvrant les coudes", "Termine les mains de chaque côté de la tête"], "erreur": "Tirer avec le bas du dos en se penchant en arrière" },
+    { "images": "Alternating_Kettlebell_Press", "points": ["Kettlebell à l'épaule, poignet droit", "Pousse vers le plafond, fessiers et abdos serrés", "Le biceps finit près de l'oreille"], "erreur": "Se cambrer pour pousser plus lourd" },
+    { "silhouette": "pike", "points": ["En V inversé, hanches hautes", "Descends le front vers le sol, entre les mains", "Coudes vers l'arrière, pas sur les côtés"], "erreur": "Laisser les hanches descendre : ça redevient une pompe" },
+    { "images": "Kettlebell_Turkish_Get-Up_Lunge_style", "points": ["Commence sans charge, ou avec une chaussure en équilibre sur le poing", "Regarde la main tout au long du mouvement", "Lentement, étape par étape"], "erreur": "Aller vite et perdre l'alignement du bras" }
+  ],
+  "mobilite": [
+    { "images": "Cat_Stretch", "points": ["À quatre pattes", "Arrondis le dos en expirant, creuse doucement en inspirant", "Bouge vertèbre par vertèbre"], "erreur": "Forcer l'amplitude : reste dans le confort" },
+    { "silhouette": "nonante", "points": ["Assis, jambes pliées à 90° devant et derrière", "Buste droit, bascule d'un côté à l'autre", "Aide-toi des mains si besoin"], "erreur": "Forcer sur le genou : le mouvement vient de la hanche" },
+    { "silhouette": "fenteRotation", "points": ["Grande fente avant, genou arrière au sol", "Main opposée au sol, l'autre bras s'ouvre vers le plafond", "Suis la main des yeux"], "erreur": "Laisser le genou avant partir vers l'intérieur" },
+    { "silhouette": "cosaque", "points": ["Pieds très écartés", "Descends sur une jambe, l'autre tendue, pointe vers le haut", "Talon de la jambe pliée au sol"], "erreur": "Arrondir le dos pour descendre plus bas" },
+    { "silhouette": "flow", "points": ["Enchaîne tes mouvements de mobilité préférés", "Respire lentement, sans pause", "15 minutes, à l'écoute du dos et des hanches"], "erreur": "Aller vite : c'est un moment de calme" }
+  ],
+  "equilibre": [
+    { "silhouette": "uneJambe", "points": ["Debout sur une jambe, genou légèrement fléchi", "Regard fixé sur un point", "Pied bien étalé au sol"], "erreur": "Bloquer le genou en extension" },
+    { "silhouette": "uneJambe", "points": ["Même position, puis ferme les yeux", "Reste près d'un mur", "Petits ajustements de la cheville : c'est normal"], "erreur": "S'éloigner du mur : la sécurité d'abord" },
+    { "silhouette": "coussin", "points": ["Sur un coussin ou un oreiller plié", "Genou souple, bassin horizontal", "Respire calmement"], "erreur": "Retenir sa respiration" },
+    { "images": "Kettlebell_One-Legged_Deadlift", "points": ["Sans charge, très lentement", "Bascule le buste, la jambe libre s'allonge derrière", "Trois secondes pour descendre, trois pour remonter"], "erreur": "Arrondir le dos pour aller plus bas" },
+    { "silhouette": "parcours", "points": ["Invente un parcours : marcher sur une ligne, sur la pointe, à reculons", "Ajoute des virages et des arrêts sur une jambe", "Pieds nus si possible"], "erreur": "Se précipiter : la lenteur demande plus d'équilibre" }
+  ]
+}

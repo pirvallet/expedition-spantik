@@ -1,0 +1,232 @@
+import { describe, expect, it } from 'vitest';
+import { R } from './regles';
+import { ajouterJours, jourSemaine } from './dates';
+import {
+  ciblePalier, etatInitial, exercicesPour, grade, idDeBase, jauge, meteoDuJour, planPour, rejouer, type Etat, type Log,
+} from './moteur';
+import { etatCarte, limiteFraicheur } from './carte';
+import { avancer, nouvellePartie, saisir, simuler } from './simulation';
+import { creerEntree } from './journal';
+
+const veille = (d: string) => ajouterJours(d, -1);
+
+function logDur(date: string): Log {
+  return {
+    entree: 'test', date, id: 'courseDure', nom: 'Course dure', int: 'dur', min: 40, met: 9.5, ressenti: 'normal',
+    kcal: 0, charge: 380, prevue: 380, points: 38, carte: 380, horsProgramme: false,
+  };
+}
+
+/** Premier jour à partir de `de` dont la séance de base est `id`. */
+function prochain(id: string, de: string): string {
+  let d = de;
+  for (let i = 0; i < 400; i++, d = ajouterJours(d, 1)) if (idDeBase(d) === id) return d;
+  throw new Error('introuvable : ' + id);
+}
+
+describe('calendrier et plan', () => {
+  it('suit la semaine type du chapitre 1 et ajoute la course dès le 4 janvier', () => {
+    expect(idDeBase('2026-11-30')).toBe('renfo1');
+    expect(idDeBase('2026-12-02')).toBe('mobilite');
+    expect(idDeBase('2027-01-06')).toBe('course');
+  });
+
+  it('réduit le volume de 30 % la 4e semaine (semaine au camp)', () => {
+    const e = etatInitial();
+    const semaine4 = ajouterJours(R.debut, 21); // lundi de la 4e semaine
+    const p = planPour(semaine4, e);
+    expect(p.deload).toBe(true);
+    expect(p.min).toBe(Math.round(45 * 0.7));
+  });
+
+  it('avant le départ, aucune séance n’est proposée', () => {
+    expect(planPour('2026-11-27', etatInitial('2026-11-27')).avant).toBe(true);
+  });
+
+  it('calcule les cibles de palier', () => {
+    expect(ciblePalier('3 × 15', 1, false)).toBe('3 × 15');
+    expect(ciblePalier('3 × 15', 2, false)).toBe('3 × 17');
+    expect(ciblePalier('3 × 8 par jambe', 3, true)).toBe('2 × 12 par jambe');
+    expect(ciblePalier('3 × 45 s', 2, false)).toBe('3 × 55 s');
+    expect(ciblePalier('15 min', 3, false)).toBe('17 min');
+  });
+});
+
+describe('simulations du prototype', () => {
+  it('semaine en surcharge après 4 semaines régulières : jauge orange ou rouge', () => {
+    const p = nouvellePartie(R.debut);
+    simuler(p, 'parfait', 28);
+    const avant = jauge(p.etat, veille(p.etat.aujourdhui));
+    expect(avant.zone).toBe('vert');
+    simuler(p, 'surcharge', 7);
+    const g = jauge(p.etat, veille(p.etat.aujourdhui));
+    expect(['orange', 'rouge']).toContain(g.zone);
+  });
+
+  it('82 semaines parfaites : on arrive au bout sans erreur et on progresse', () => {
+    const p = nouvellePartie(R.debut);
+    simuler(p, 'parfait', 82 * 7);
+    expect(p.etat.evenements.filter((e) => e.texte.startsWith('Entrée ignorée'))).toHaveLength(0);
+    const g = grade(p.etat);
+    expect(g.maitrises).toBeGreaterThanOrEqual(10);
+    // le journal rejoué redonne exactement le même état
+    const r = rejouer(p.journal, p.etat.aujourdhui);
+    expect(r.points).toBe(p.etat.points);
+    expect(r.niveaux).toEqual(p.etat.niveaux);
+  });
+
+  it('semaine moyenne : des séances manquées et adaptées, sans erreur', () => {
+    const p = nouvellePartie(R.debut);
+    simuler(p, 'moyen', 42);
+    expect(p.etat.logs.length).toBeGreaterThan(10);
+    expect(Object.keys(p.etat.sauts).length).toBeGreaterThan(0);
+  });
+});
+
+describe('plafond d’intensité', () => {
+  it('une troisième séance dure dans la semaine est proposée en version facile', () => {
+    const e: Etat = etatInitial('2027-12-01');
+    const samedi = prochain('portage', '2027-11-08'); // chapitre 4 : portage lourd = séance dure
+    expect(planPour(samedi, e, true).int).toBe('dur');
+    e.logs.push(logDur(ajouterJours(samedi, -5)), logDur(ajouterJours(samedi, -4)));
+    const p = planPour(samedi, e, true);
+    expect(p.int).toBe('facile');
+    expect(p.notes.join(' ')).toContain('Plafond');
+  });
+
+  it('une course dure au-delà du plafond devient une course facile', () => {
+    const e: Etat = etatInitial();
+    const mardi = prochain('courseDure', '2027-03-01');
+    e.logs.push(logDur(veille(mardi)), logDur(veille(mardi)));
+    const p = planPour(mardi, e, true);
+    expect(p.id).toBe('course');
+    expect(p.int).toBe('facile');
+  });
+});
+
+describe('mode blessure', () => {
+  it('genou : aucune course ni famille sollicitant le genou n’est proposée', () => {
+    const p = nouvellePartie(R.debut);
+    saisir(p, { type: 'blessure', zone: 'genou' });
+    let d = R.debut;
+    let vus = 0;
+    while (d <= '2028-06-30') {
+      const pl = planPour(d, p.etat, true);
+      expect(R.typesDeSeance[pl.id].mode).not.toBe('run');
+      expect(R.typesDeSeance[pl.id].zones).not.toContain('genou');
+      if (pl.kind === 'renfo') {
+        const ex = exercicesPour(pl.block, p.etat, d);
+        for (const x of ex.liste) expect(R.familles.find((f) => f.id === x.fid)!.zoneSollicitee).not.toBe('genou');
+        vus++;
+      }
+      d = ajouterJours(d, 1);
+    }
+    expect(vus).toBeGreaterThan(50);
+  });
+
+  it('à la reprise, les familles en pause repartent un niveau plus bas', () => {
+    const p = nouvellePartie(R.debut);
+    p.etat.niveaux.squat = { niveau: 3, ok: 4 };
+    p.etat.niveaux.tirer = { niveau: 3, ok: 4 };
+    saisir(p, { type: 'blessure', zone: 'genou' });
+    avancer(p, 10);
+    saisir(p, { type: 'blessure', zone: '' });
+    expect(p.etat.niveaux.squat).toEqual({ niveau: 2, ok: 0 });
+    expect(p.etat.niveaux.tirer).toEqual({ niveau: 3, ok: 4 });
+  });
+});
+
+describe('repos déplaçable', () => {
+  it('« Prendre mon repos aujourd’hui » échange avec le repos de la semaine', () => {
+    const p = nouvellePartie(R.debut); // lundi, renfo 1 ; repos le vendredi
+    saisir(p, { type: 'repos' });
+    expect(planPour(R.debut, p.etat).kind).toBe('repos');
+    expect(planPour(ajouterJours(R.debut, 4), p.etat).id).toBe('renfo1');
+  });
+
+  it('prévient quand un renfo tombe la veille d’une course dure', () => {
+    const e = etatInitial();
+    const mardi = prochain('courseDure', '2027-11-01'); // chapitre 4
+    e.echanges[veille(mardi)] = 'renfo1';
+    expect(planPour(veille(mardi), e).notes.join(' ')).toContain('demain');
+  });
+});
+
+describe('maîtrise des niveaux', () => {
+  it('9 réussites maîtrisent un niveau ; une réussite avec gêne > 3/10 ne compte pas', () => {
+    const p = nouvellePartie(R.debut);
+    let d = R.debut;
+    const renfo = () => {
+      while (planPour(d, p.etat).kind !== 'renfo' || planPour(d, p.etat).block !== 'F') d = ajouterJours(d, 1);
+      const x = d;
+      d = ajouterJours(d, 1);
+      return x;
+    };
+    for (let i = 0; i < 8; i++)
+      saisir(p, { type: 'seance', min: 45, ressenti: 'normal', coches: ['squat'], adaptee: false, gene: 2 }, renfo());
+    expect(p.etat.niveaux.squat).toEqual({ niveau: 1, ok: 8 });
+    saisir(p, { type: 'seance', min: 45, ressenti: 'normal', coches: ['squat'], adaptee: false, gene: 4 }, renfo());
+    expect(p.etat.niveaux.squat).toEqual({ niveau: 1, ok: 8 });
+    saisir(p, { type: 'seance', min: 45, ressenti: 'normal', coches: ['squat'], adaptee: false, gene: 3 }, renfo());
+    expect(p.etat.niveaux.squat).toEqual({ niveau: 2, ok: 0 });
+  });
+});
+
+describe('carte', () => {
+  it('une semaine manquée ne fait pas reculer', () => {
+    const p = nouvellePartie(R.debut);
+    simuler(p, 'parfait', 21);
+    const avant = etatCarte(p.etat).position;
+    avancer(p, 7);
+    const apres = etatCarte(p.etat).position;
+    expect(apres).toBeGreaterThanOrEqual(avant);
+  });
+
+  it('une version adaptée à la météo compte comme une séance complète', () => {
+    const p = nouvellePartie(R.debut);
+    const d = ajouterJours(R.debut, 1); // mardi : vélo facile
+    saisir(p, { type: 'meteo', sommeil: 2, energie: 2, gene: 0, soiree: false }, d);
+    expect(meteoDuJour(p.etat.meteo[d]).nom).toBe('Mauvais temps');
+    const pl = planPour(d, p.etat, true);
+    expect(pl.adaptee).not.toBeNull();
+    saisir(p, { type: 'seance', min: pl.adaptee!.min, ressenti: 'normal', coches: [], adaptee: true }, d);
+    const log = p.etat.logs[p.etat.logs.length - 1];
+    expect(log.carte).toBe(Math.round(pl.min * pl.met));
+    expect(log.charge).toBeLessThan(log.carte);
+  });
+
+  it('le volume seul ne franchit jamais un col non validé ; un col validé fait avancer', () => {
+    const p = nouvellePartie(R.debut);
+    simuler(p, 'parfait', 140);
+    const c = etatCarte(p.etat);
+    expect(c.volume).toBeGreaterThan(91);
+    expect(c.position).toBe(91);
+    expect(c.auPiedDuCol?.etape).toBe('Karakoram Highway, Besham');
+    saisir(p, { type: 'col', etape: 'Karakoram Highway, Besham', valeurs: {} });
+    saisir(p, { type: 'col', etape: 'Chilas', valeurs: {} });
+    const c2 = etatCarte(p.etat);
+    expect(c2.volume).toBeLessThan(180);
+    expect(c2.position).toBe(180);
+    expect(R.etapesCarte[c2.etape].nom).toBe('Chilas');
+  });
+
+  it('un test frais daté de plus de 10 semaines avant le départ n’est plus valide', () => {
+    const limite = limiteFraicheur();
+    const e = rejouer([creerEntree(ajouterJours(limite, -1), { type: 'col', etape: 'Camp 1', valeurs: {} })], '2028-06-01');
+    expect(etatCarte(e).cols.find((c) => c.etape === 'Camp 1')!.valide).toBe(false);
+    const e2 = rejouer([creerEntree(limite, { type: 'col', etape: 'Camp 1', valeurs: {} })], '2028-06-01');
+    expect(etatCarte(e2).cols.find((c) => c.etape === 'Camp 1')!.valide).toBe(true);
+  });
+});
+
+describe('séance hors programme', () => {
+  it('répartit un week-end sur plusieurs jours, sans plafond de +20 %', () => {
+    const p = nouvellePartie(ajouterJours(R.debut, 6)); // dimanche
+    expect(jourSemaine(p.etat.aujourdhui)).toBe(6);
+    saisir(p, { type: 'libre', activite: 'rando', min: 600, jours: 2, km: 30, dp: 1200, sac: 8, ressenti: 'normal', remplace: true });
+    const logs = p.etat.logs;
+    expect(logs).toHaveLength(2);
+    expect(logs[0].date).toBe(ajouterJours(R.debut, 5));
+    expect(logs[0].points).toBe(Math.round(logs[0].charge / 10));
+  });
+});

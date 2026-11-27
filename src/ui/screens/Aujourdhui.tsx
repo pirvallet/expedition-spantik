@@ -191,12 +191,12 @@ function CarteSeance() {
   }, [d, b.id, b.min, b.sac]);
 
   if (pl.avant) {
-    const n = ecartJours(d, R.debut);
+    const n = ecartJours(d, R.premiereSeance);
     return (
       <section className="card hero">
         <div className="mute">Avant le départ</div>
         <div className="big">J − {n}</div>
-        <p>L'expédition part le <b>{dateLongue(R.debut)}</b>. D'ici là, tes séances hors programme comptent déjà pour la jauge et les points.</p>
+        <p>L'expédition part le <b>{dateLongue(R.premiereSeance)}</b>. D'ici là, tes séances hors programme comptent déjà pour la jauge et les points.</p>
       </section>
     );
   }

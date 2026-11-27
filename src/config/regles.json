@@ -1,6 +1,8 @@
 {
   "_lisezmoi": "Règles du jeu extraites du prototype validé le 27 nov. 2026. Toute la logique de réglage vit ici : modifier ce fichier ne doit jamais demander de toucher au code. Les clés ajoutées le 27 nov. 2026 reprennent des valeurs qui étaient écrites en dur dans le prototype, sans les changer.",
   "debut": "2026-11-30",
+  "premiereSeance": "2026-11-28",
+  "_premiereSeance": "Demandé le 28 nov. 2026 : l'expédition démarre ce samedi. « debut » reste le lundi qui sert de repère aux semaines (semaine au camp, boss, modificateurs).",
   "poidsKg": 75,
   "reussitesParNiveau": 9,
   "reussitesParPalier": 3,

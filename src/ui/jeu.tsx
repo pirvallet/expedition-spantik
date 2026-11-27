@@ -93,7 +93,7 @@ export function FournisseurJeu({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const aujourdhui = mode === 'recette' ? ((reglages.dateRecette as string) ?? R.debut) : dateReelle;
+  const aujourdhui = mode === 'recette' ? ((reglages.dateRecette as string) ?? R.premiereSeance) : dateReelle;
   const etat = useMemo(() => rejouer(journal, aujourdhui), [journal, aujourdhui]);
 
   const valeur = useMemo<Jeu | null>(() => {
@@ -137,7 +137,7 @@ export function FournisseurJeu({ children }: { children: ReactNode }) {
         vider: async () => {
           await db.journal.clear();
           setJournal([]);
-          await reglage('dateRecette', R.debut);
+          await reglage('dateRecette', R.premiereSeance);
         },
         copierMesDonnees: async () => {
           const o = await ouvrir(NOM_BASE_REELLE);

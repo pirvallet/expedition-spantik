@@ -1,6 +1,6 @@
 // Séries de chiffres pour les courbes de l'écran Forme.
 import { R } from './regles';
-import { ajouterJours, indexSemaine, lundiDe } from './dates';
+import { ajouterJours, lundiDe } from './dates';
 import { jauge, planPour, type Etat } from './moteur';
 
 export interface PointSemaine {
@@ -15,8 +15,8 @@ export function chargeParSemaine(etat: Etat, n: number): PointSemaine[] {
   const out: PointSemaine[] = [];
   for (let k = n - 1; k >= 0; k--) {
     const lundi = ajouterJours(fin, -7 * k);
-    if (indexSemaine(lundi) < 0) continue;
     const dimanche = ajouterJours(lundi, 6);
+    if (dimanche < R.premiereSeance) continue;
     const charge = etat.logs.filter((l) => l.date >= lundi && l.date <= dimanche).reduce((s, l) => s + l.charge, 0);
     let prevue = 0;
     for (let i = 0; i < 7; i++) {

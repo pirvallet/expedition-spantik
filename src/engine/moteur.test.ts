@@ -328,9 +328,29 @@ describe('lot 3 : météo, modificateurs, boss, courbes', () => {
     const p = nouvellePartie(R.debut);
     simuler(p, 'parfait', 35);
     const s = chargeParSemaine(p.etat, 12);
-    expect(s).toHaveLength(6);
+    expect(s).toHaveLength(7); // la semaine du premier week-end comprise
     expect(s.reduce((t, x) => t + x.charge, 0)).toBe(p.etat.logs.reduce((t, l) => t + l.charge, 0));
     const j = jaugeParJour(p.etat, 84);
     expect(j.filter((x) => x.ratio === null).length).toBe(R.jauge.calibrageJours - 1);
+  });
+});
+
+describe('départ avancé au samedi 28 novembre', () => {
+  it('la première séance est le portage du samedi, puis la mobilité longue du dimanche', () => {
+    const e = etatInitial(R.premiereSeance);
+    expect(planPour(ajouterJours(R.premiereSeance, -1), e).avant).toBe(true);
+    expect(planPour('2026-11-28', e).id).toBe('portage');
+    expect(planPour('2026-11-29', e).id).toBe('mobLongue');
+    expect(planPour('2026-11-30', e).id).toBe('renfo1');
+    expect(planPour('2026-11-28', e).deload).toBe(false);
+  });
+
+  it('le premier week-end compte sur la carte au prorata de ses deux jours', () => {
+    const p = nouvellePartie(R.premiereSeance);
+    simuler(p, 'parfait', 2);
+    const c = etatCarte(p.etat);
+    expect(c.volume).toBeGreaterThan(1.9);
+    expect(c.volume).toBeLessThanOrEqual(2 * R.progression.plafondAvanceeCarte + 0.01);
+    expect(carnet(p.journal, p.etat.aujourdhui)[0].seances).toBe(2);
   });
 });

@@ -1,7 +1,7 @@
 // Le carnet d'expédition : une page par chapitre, rédigée à partir des chiffres.
 import { R, type Chapitre } from './regles';
 import { ajouterJours, dateCourte } from './dates';
-import { grade, rejouer, type Log } from './moteur';
+import { debutChapitre, grade, rejouer, type Log } from './moteur';
 import { etatCols } from './carte';
 import type { Entree } from './journal';
 
@@ -40,12 +40,13 @@ function heures(min: number) {
 export function carnet(journal: Entree[], aujourdhui: string): PageCarnet[] {
   const pages: PageCarnet[] = [];
   for (const c of R.chapitres) {
-    if (c.from > aujourdhui) break;
+    const from = debutChapitre(c);
+    if (from > aujourdhui) break;
     const termine = aujourdhui > c.to;
     const fin = termine ? c.to : aujourdhui;
-    const avant = rejouer(journal, ajouterJours(c.from, -1));
+    const avant = rejouer(journal, ajouterJours(from, -1));
     const apres = rejouer(journal, fin);
-    const logs = apres.logs.filter((l) => l.date >= c.from && l.date <= fin);
+    const logs = apres.logs.filter((l) => l.date >= from && l.date <= fin);
     const programme = logs.filter((l) => !l.horsProgramme);
     const minutes = logs.reduce((s, l) => s + l.min, 0);
     const km = logs.reduce((s, l) => s + l.km, 0);
@@ -56,12 +57,12 @@ export function carnet(journal: Entree[], aujourdhui: string): PageCarnet[] {
     const colsAvant = new Set(etatCols(avant).filter((x) => x.valide).map((x) => x.etape));
     const colsFranchis = etatCols(apres).filter((x) => x.valide && !colsAvant.has(x.etape)).map((x) => x.etape);
     const plusLongue = logs.reduce<Log | null>((m, l) => (!m || l.min > m.min ? l : m), null);
-    const nouveautes = apres.evenements.filter((e) => e.date >= c.from && e.date <= fin && e.texte.startsWith('Nouveauté')).length;
+    const nouveautes = apres.evenements.filter((e) => e.date >= from && e.date <= fin && e.texte.startsWith('Nouveauté')).length;
     const joursActifs = new Set(logs.map((l) => l.date)).size;
-    const duree = Math.round((Date.parse(fin) - Date.parse(c.from)) / 864e5) + 1;
+    const duree = Math.round((Date.parse(fin) - Date.parse(from)) / 864e5) + 1;
     const texte: string[] = [];
     texte.push(
-      `Du ${dateCourte(c.from)} au ${dateCourte(fin)}${termine ? '' : ' (en cours)'} : ${programme.length} séance${programme.length > 1 ? 's' : ''} du programme` +
+      `Du ${dateCourte(from)} au ${dateCourte(fin)}${termine ? '' : ' (en cours)'} : ${programme.length} séance${programme.length > 1 ? 's' : ''} du programme` +
         (logs.length > programme.length ? ` et ${logs.length - programme.length} hors programme` : '') +
         `, ${heures(minutes)} d'effort, ${nf(charge)} de charge.`,
     );
@@ -76,7 +77,7 @@ export function carnet(journal: Entree[], aujourdhui: string): PageCarnet[] {
     if (plusLongue) texte.push(phrase(`Plus longue sortie : ${plusLongue.nom.toLowerCase()}, ${heures(plusLongue.min)} le ${dateCourte(plusLongue.date)}`));
     if (nouveautes) texte.push(`${nouveautes} nouveauté${nouveautes > 1 ? 's' : ''} essayée${nouveautes > 1 ? 's' : ''}.`);
     pages.push({
-      chapitre: c, termine, debut: c.from, fin, seances: programme.length, horsProgramme: logs.length - programme.length,
+      chapitre: c, termine, debut: from, fin, seances: programme.length, horsProgramme: logs.length - programme.length,
       minutes, km, denivele, charge, points: apres.points - avant.points, niveauxMaitrises: maitrises, grade: gApres.grade,
       colsFranchis, plusLongue, nouveautes, joursDeRepos: Math.max(0, duree - joursActifs), texte,
     });

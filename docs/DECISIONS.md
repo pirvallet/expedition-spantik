@@ -20,3 +20,4 @@
 ## 29 novembre 2026 (lot 3)
 
 1. **Plus de récompenses matérielles** : ni soirées pour les boss, ni achats de matériel en fin de chapitre. Un boss vaincu rapporte ses points, le carnet garde ses pages.
+2. **Départ avancé au samedi 28 novembre 2026** (`premiereSeance`) : la première séance est la sortie portage de ce samedi, puis la mobilité longue du dimanche, et le programme continue normalement lundi 30. Les semaines (semaine au camp, boss, modificateurs) restent calées sur les lundis à partir du 30 novembre ; ce premier week-end compte sur la carte au prorata de ses deux jours.

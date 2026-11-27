@@ -8,19 +8,22 @@ export function avanceeVolume(etat: Etat) {
   const cur = indexSemaine(etat.aujourdhui);
   let jours = 0;
   let attendu = 0;
-  if (cur < 0) return { jours, attendu };
+  if (etat.aujourdhui < R.premiereSeance) return { jours, attendu };
+  const w0 = indexSemaine(R.premiereSeance);
   const parSemaine: Record<number, number> = {};
   for (const l of etat.logs) {
+    if (l.date < R.premiereSeance) continue;
     const w = indexSemaine(l.date);
-    if (w >= 0) parSemaine[w] = (parSemaine[w] || 0) + l.carte;
+    parSemaine[w] = (parSemaine[w] || 0) + l.carte;
   }
-  for (let w = 0; w <= cur; w++) {
-    const plans = [0, 1, 2, 3, 4, 5, 6]
-      .map((i) => planPour(ajouterJours(R.debut, w * 7 + i), etat))
-      .filter((p) => p.kind !== 'repos');
+  for (let w = w0; w <= cur; w++) {
+    // une semaine incomplète (avant le premier lundi) compte au prorata de ses jours
+    const jds = [0, 1, 2, 3, 4, 5, 6].map((i) => ajouterJours(R.debut, w * 7 + i)).filter((d) => d >= R.premiereSeance);
+    const part = jds.length / 7;
+    const plans = jds.map((d) => planPour(d, etat)).filter((p) => p.kind !== 'repos');
     const prevue = plans.reduce((s, p) => s + p.min * p.met, 0);
-    jours += prevue > 0 ? 7 * Math.min(R.progression.plafondAvanceeCarte, (parSemaine[w] || 0) / prevue) : 7;
-    attendu += w < cur ? 7 : (7 * plans.filter((p) => p.d < etat.aujourdhui).length) / Math.max(1, plans.length);
+    jours += 7 * part * (prevue > 0 ? Math.min(R.progression.plafondAvanceeCarte, (parSemaine[w] || 0) / prevue) : 1);
+    attendu += 7 * part * (w < cur ? 1 : plans.filter((p) => p.d < etat.aujourdhui).length / Math.max(1, plans.length));
   }
   return { jours, attendu };
 }

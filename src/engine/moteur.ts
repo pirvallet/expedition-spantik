@@ -136,9 +136,13 @@ const PAR_PALIER = R.reussitesParPalier;
 const TYPES = R.typesDeSeance;
 
 export function chapitreDe(d: string): Chapitre | null {
-  if (d < R.debut) return null;
+  if (d < R.premiereSeance) return null;
+  if (d < R.chapitres[0].from) return R.chapitres[0];
   return R.chapitres.find((c) => d >= c.from && d <= c.to) ?? R.chapitres[R.chapitres.length - 1];
 }
+
+/** Premier jour réel d'un chapitre (le premier commence à la première séance). */
+export const debutChapitre = (c: Chapitre) => (c.id === R.chapitres[0].id && R.premiereSeance < c.from ? R.premiereSeance : c.from);
 
 export const semainesDansChapitre = (d: string, c: Chapitre) => Math.max(0, Math.floor(ecartJours(c.from, d) / 7));
 

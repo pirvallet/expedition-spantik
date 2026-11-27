@@ -65,6 +65,8 @@ export interface Col {
 
 export interface Regles {
   debut: string;
+  /** premier jour du programme (peut précéder le lundi « debut ») */
+  premiereSeance: string;
   poidsKg: number;
   reussitesParNiveau: number;
   reussitesParPalier: number;

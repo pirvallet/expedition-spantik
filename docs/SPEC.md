@@ -31,7 +31,7 @@ L'utilisateur s'ennuie vite et s'entraîne seul en région parisienne. Ses genou
 
 | Chapitre | Dates | Entraînement | Sur la carte |
 | --- | --- | --- | --- |
-| 1 · Fondations | déc. 2026 → fév. 2027 | Renfo maison, vélo, portage ; marche-course dès janvier | Islamabad |
+| 1 · Fondations | 28 nov. 2026 → fév. 2027 | Renfo maison, vélo, portage ; marche-course dès janvier | Islamabad |
 | 2 · Le col | mars → sept. 2027 | Construire la course jusqu'au marathon | Karakoram Highway jusqu'à Skardu |
 | 3 · Le bivouac | oct. 2027 | Récupérer, faire le bilan | Skardu, Shigar |
 | 4 · La montagne | nov. 2027 → mars 2028 | Force en charge, dénivelé, ski de rando, hivernal | Arandu, glacier de Chogo Lungma |

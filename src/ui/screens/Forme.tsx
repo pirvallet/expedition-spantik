@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { R } from '../../engine/regles';
 import { dateCourte } from '../../engine/dates';
-import { jauge, voyageLe, zoneLe } from '../../engine/moteur';
+import { estSemaineDeBoss, jauge, voyageLe, zoneLe } from '../../engine/moteur';
+import { chargeParSemaine, jaugeParJour, seriesBoss } from '../../engine/courbes';
+import { BarresCharge, LigneJauge, PetiteCourbe } from '../components/Courbes';
 import { useJeu } from '../jeu';
 import { Entete } from '../components/Entete';
 
@@ -11,6 +13,83 @@ const ZONES_JAUGE = {
   orange: ['Zone orange : tu montes vite, écoute ton corps', 'var(--warn)'],
   rouge: ['Zone rouge : mal aigu des montagnes, la séance suivante est allégée', 'var(--bad)'],
 } as const;
+
+function Boss() {
+  const { etat, aujourdhui, ajouter, supprimer } = useJeu();
+  const dernier = etat.boss[etat.boss.length - 1];
+  const [vals, setVals] = useState<Record<string, string>>(() =>
+    Object.fromEntries(R.testsBoss.map((t) => [t.id, dernier ? String(dernier.valeurs[t.id] ?? '') : ''])),
+  );
+  const [aSupprimer, setASupprimer] = useState<string | null>(null);
+  const complet = R.testsBoss.every((t) => vals[t.id]?.trim());
+  const enregistrer = async () => {
+    const valeurs = Object.fromEntries(R.testsBoss.map((t) => [t.id, Number(vals[t.id].replace(',', '.')) || 0]));
+    await ajouter({ type: 'boss', valeurs });
+  };
+  const series = seriesBoss(etat);
+  return (
+    <section className="card" id="boss">
+      <h3>Boss{estSemaineDeBoss(aujourdhui) ? ' de la semaine' : ''}</h3>
+      <p className="mute" style={{ margin: '4px 0 10px' }}>
+        Toutes les {R.bossToutesLesSemaines} semaines, cinq tests chiffrés.{' '}
+        {dernier
+          ? `Vaincu si au moins 3 tests sur ${R.testsBoss.length} progressent par rapport au précédent : +${R.points.bossVaincu} points.`
+          : 'Le premier sert de référence : les suivants se compareront à lui.'}
+      </p>
+      <div className="grid2">
+        {R.testsBoss.map((t) => (
+          <label className="f" key={t.id}>
+            {t.nom}
+            <input inputMode="decimal" value={vals[t.id]} onChange={(e) => setVals({ ...vals, [t.id]: e.target.value })} />
+            <span className="mute" style={{ fontWeight: 400 }}>{t.unite}{dernier ? ` (dernier : ${String(dernier.valeurs[t.id]).replace('.', ',')})` : ''}</span>
+          </label>
+        ))}
+      </div>
+      <div className="row" style={{ marginTop: 12 }}>
+        <button className="btn pri" disabled={!complet} onClick={enregistrer}>Enregistrer le boss</button>
+        {!complet && <span className="mute">Remplis les cinq tests.</span>}
+      </div>
+      {etat.boss.length > 0 && (
+        <>
+          <h3 style={{ marginTop: 16 }}>Progression</h3>
+          <div className="multiples">
+            {series.map((s) => <PetiteCourbe key={s.id} nom={s.nom} unite={s.unite} points={s.points} />)}
+          </div>
+          {etat.boss.slice().reverse().map((b) => (
+            <div className="log" key={b.entree}>
+              <div className="row sp">
+                <span>{dateCourte(b.date)} · {b.reference ? 'référence' : b.vaincu ? `vaincu (${b.progres}/5)` : `pas encore (${b.progres}/5)`}</span>
+                {aSupprimer === b.entree ? (
+                  <span className="row">
+                    <button className="btn" onClick={() => { supprimer(b.entree); setASupprimer(null); }}>Supprimer</button>
+                    <button className="btn ghost" onClick={() => setASupprimer(null)}>Garder</button>
+                  </span>
+                ) : (
+                  <button className="btn-lien" onClick={() => setASupprimer(b.entree)}>Corriger</button>
+                )}
+              </div>
+            </div>
+          ))}
+        </>
+      )}
+    </section>
+  );
+}
+
+function Courbes() {
+  const { etat } = useJeu();
+  const semaines = useMemo(() => chargeParSemaine(etat, 12), [etat]);
+  const jours = useMemo(() => jaugeParJour(etat, 84), [etat]);
+  return (
+    <section className="card">
+      <h3>Charge par semaine</h3>
+      <p className="mute" style={{ margin: '4px 0 0' }}>Les 12 dernières semaines. Touche une barre pour lire sa valeur.</p>
+      <BarresCharge points={semaines} />
+      <h3 style={{ marginTop: 14 }}>Jauge sur 12 semaines</h3>
+      <LigneJauge points={jours} />
+    </section>
+  );
+}
 
 export function Forme() {
   const { etat, aujourdhui, ajouter, supprimer, journal } = useJeu();
@@ -56,6 +135,9 @@ export function Forme() {
           La jauge compare ces deux moyennes : au-dessus de {String(Z.orangeAuDessus).replace('.', ',')}, tu montes plus vite que ce à quoi ton corps est habitué.
         </p>
       </section>
+
+      <Courbes />
+      <Boss />
 
       <section className="card">
         <h3>Mode blessure</h3>

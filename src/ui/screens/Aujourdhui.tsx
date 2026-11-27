@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { R, type Ressenti } from '../../engine/regles';
-import { dateLongue, ecartJours } from '../../engine/dates';
-import { calculMET, exercicesPour, faitLe, kcal, planPour, type Version } from '../../engine/moteur';
+import { dateLongue, ecartJours, indexSemaine, lundiDe } from '../../engine/dates';
+import { calculMET, estSemaineDeBoss, exercicesPour, faitLe, kcal, meteoDuJour, modificateursDeLaSemaine, planPour, type Version } from '../../engine/moteur';
 import { useJeu } from '../jeu';
 import { Entete } from '../components/Entete';
 import { Fiche, type FicheOuverte } from '../components/Fiche';
@@ -24,6 +24,106 @@ function AnnonceEtape() {
         <button className="btn" onClick={() => aller('carte')}>Voir la carte</button>
         <button className="btn ghost" onClick={() => reglage('etapeAnnoncee', c.etape)}>Continuer</button>
       </div>
+    </section>
+  );
+}
+
+const COULEURS_METEO = ['var(--good)', 'var(--ice)', 'var(--warn)', 'var(--bad)'];
+
+function MeteoDuJour() {
+  const { etat, aujourdhui: d, ajouter } = useJeu();
+  const ci = etat.meteo[d];
+  const [edition, setEdition] = useState(false);
+  const [v, setV] = useState(ci ?? { sommeil: 4, energie: 4, gene: 0, soiree: false });
+  useEffect(() => {
+    setEdition(false);
+    setV(etat.meteo[d] ?? { sommeil: 4, energie: 4, gene: 0, soiree: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [d]);
+  const m = meteoDuJour(ci);
+  if (ci && !edition)
+    return (
+      <section className="card">
+        <div className="row sp">
+          <span className="wx"><span className="dot" style={{ background: COULEURS_METEO[m.rang] }} /> Météo du jour : {m.nom}</span>
+          <button className="btn ghost" onClick={() => { setV(ci); setEdition(true); }}>Modifier</button>
+        </div>
+        <p className="mute" style={{ margin: '6px 0 0' }}>
+          Sommeil {ci.sommeil}/5 · énergie {ci.energie}/5 · gêne {ci.gene}/10{ci.soiree ? ' · soirée la veille' : ''}
+          {m.adaptee ? ' · une version adaptée de la séance t’est proposée' : ''}
+        </p>
+      </section>
+    );
+  const curseur = (cle: 'sommeil' | 'energie' | 'gene', nom: string, max: number, minimum: number) => (
+    <label className="f">
+      <span>{nom} : <b>{v[cle]}/{max}</b></span>
+      <input type="range" min={minimum} max={max} value={v[cle]} onChange={(e) => setV({ ...v, [cle]: Number(e.target.value) })} />
+    </label>
+  );
+  return (
+    <section className="card">
+      <h3>Météo du jour</h3>
+      <p className="mute" style={{ margin: '4px 0 4px' }}>Facultatif : 10 secondes pour adapter la séance à ton état.</p>
+      <div className="grid2">
+        {curseur('sommeil', 'Sommeil', 5, 1)}
+        {curseur('energie', 'Énergie', 5, 1)}
+        {curseur('gene', 'Gêne dos ou genoux', 10, 0)}
+        <label className="row" style={{ marginTop: 22, fontSize: 14 }}>
+          <input type="checkbox" className="grande" checked={v.soiree} onChange={(e) => setV({ ...v, soiree: e.target.checked })} />
+          Soirée la veille
+        </label>
+      </div>
+      <div className="row" style={{ marginTop: 12 }}>
+        <button className="btn pri" onClick={async () => { await ajouter({ type: 'meteo', ...v }); setEdition(false); }}>Valider la météo</button>
+        {edition && <button className="btn ghost" onClick={() => setEdition(false)}>Annuler</button>}
+      </div>
+    </section>
+  );
+}
+
+function Modificateurs() {
+  const { etat, aujourdhui: d, ajouter, supprimer, journal } = useJeu();
+  const w = indexSemaine(d);
+  if (w < 0) return null;
+  const mods = modificateursDeLaSemaine(w);
+  return (
+    <section className="card">
+      <h3>Modificateurs de la semaine</h3>
+      <p className="mute" style={{ margin: '4px 0 0' }}>Facultatifs : un petit défi pour varier, +{R.points.modificateurReleve} points chacun s'il est relevé avant dimanche.</p>
+      {mods.map((m) => {
+        const e = journal.find((x) => x.type === 'modificateur' && x.semaine === w && x.modif === m.id);
+        const releve = !!etat.modifs[w + ':' + m.id];
+        return (
+          <div className="ex" key={m.id} style={{ gridTemplateColumns: 'minmax(0,1fr) auto' }}>
+            <span><b>{m.nom}</b><small className="mute" style={{ display: 'block' }}>{m.description}</small></span>
+            {releve ? (
+              <button className="btn ghost" onClick={() => e && supprimer(e.id)} aria-label={`Annuler : ${m.nom} relevé`}>Relevé ✓</button>
+            ) : (
+              <button className="btn" onClick={() => ajouter({ type: 'modificateur', semaine: w, modif: m.id })}>Relevé</button>
+            )}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+function SemaineDeBoss() {
+  const { etat, aujourdhui: d } = useJeu();
+  const aller = useAller();
+  if (indexSemaine(d) < 0 || !estSemaineDeBoss(d)) return null;
+  const fait = etat.boss.some((b) => b.date >= lundiDe(d));
+  return (
+    <section className="card annonce-boss">
+      <h3>Semaine de boss</h3>
+      <p className="mute" style={{ margin: '4px 0 8px' }}>
+        {fait
+          ? 'Boss affronté cette semaine. Rendez-vous dans six semaines.'
+          : etat.boss.length
+            ? `Cinq tests chiffrés à refaire quand tu veux cette semaine. Vaincu si au moins 3 progressent : +${R.points.bossVaincu} points.`
+            : 'Premier boss : cinq tests chiffrés qui serviront de référence pour les suivants.'}
+      </p>
+      {!fait && <button className="btn pri" onClick={() => aller('forme')}>Affronter le boss</button>}
     </section>
   );
 }
@@ -75,6 +175,10 @@ function CarteSeance() {
   const [coches, setCoches] = useState<string[]>([]);
   const [fiche, setFiche] = useState<FicheOuverte | null>(null);
   const [confirmeRepos, setConfirmeRepos] = useState(false);
+  const geneMeteo = etat.meteo[d]?.gene;
+  useEffect(() => {
+    if (geneMeteo !== undefined) setGene(geneMeteo);
+  }, [geneMeteo]);
 
   // nouvelle journée ou autre variante : on repart des valeurs prévues
   useEffect(() => {
@@ -298,7 +402,10 @@ export function Aujourdhui() {
     <>
       <Entete />
       <CarteSeance />
+      <MeteoDuJour />
       <AnnonceEtape />
+      <SemaineDeBoss />
+      <Modificateurs />
       <CarteHorsProgramme />
     </>
   );

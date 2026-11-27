@@ -6,6 +6,7 @@ import {
 } from './moteur';
 import { etatCarte, etatCols, limiteFraicheur } from './carte';
 import { carnet } from './carnet';
+import { chargeParSemaine, jaugeParJour } from './courbes';
 import { avancer, nouvellePartie, saisir, simuler } from './simulation';
 import { creerEntree } from './journal';
 
@@ -283,5 +284,53 @@ describe('carnet', () => {
     expect(pages[0].charge + pages[1].charge).toBe(total);
     expect(pages[0].seances).toBeGreaterThan(50);
     expect(pages[0].texte[0]).toContain('séances du programme');
+  });
+});
+
+describe('lot 3 : météo, modificateurs, boss, courbes', () => {
+  it('la météo du jour suit le score (sommeil + énergie, moins gêne et soirée)', () => {
+    expect(meteoDuJour({ sommeil: 4, energie: 4, gene: 0, soiree: false }).nom).toBe('Grand beau');
+    expect(meteoDuJour({ sommeil: 4, energie: 3, gene: 0, soiree: false }).nom).toBe('Variable');
+    expect(meteoDuJour({ sommeil: 4, energie: 4, gene: 5, soiree: false }).nom).toBe('Mauvais temps');
+    expect(meteoDuJour({ sommeil: 2, energie: 3, gene: 5, soiree: true }).nom).toBe('Tempête');
+  });
+
+  it('par tempête, la version adaptée est une mobilité douce', () => {
+    const p = nouvellePartie(R.debut);
+    saisir(p, { type: 'meteo', sommeil: 1, energie: 1, gene: 0, soiree: false });
+    expect(planPour(R.debut, p.etat, true).adaptee?.nom).toBe('Mobilité douce');
+  });
+
+  it('un modificateur relevé rapporte +20 une seule fois', () => {
+    const p = nouvellePartie(R.debut);
+    saisir(p, { type: 'modificateur', semaine: 0, modif: 'silence' });
+    saisir(p, { type: 'modificateur', semaine: 0, modif: 'silence' });
+    expect(p.etat.points).toBe(R.points.modificateurReleve);
+  });
+
+  it('boss : le premier sert de référence, vaincu si 3 tests sur 5 progressent', () => {
+    const p = nouvellePartie(R.debut);
+    const v = { endu: 4, portage: 15, force: 20, gainage: 40, mobi: 8 };
+    saisir(p, { type: 'boss', valeurs: v });
+    expect(p.etat.boss[0].reference).toBe(true);
+    expect(p.etat.points).toBe(0);
+    avancer(p, 42);
+    saisir(p, { type: 'boss', valeurs: { ...v, endu: 4.5, portage: 16 } });
+    expect(p.etat.boss[1].vaincu).toBe(false);
+    avancer(p, 42);
+    saisir(p, { type: 'boss', valeurs: { ...v, endu: 4.6, portage: 17, force: 25 } });
+    expect(p.etat.boss[2].progres).toBe(3);
+    expect(p.etat.boss[2].vaincu).toBe(true);
+    expect(p.etat.points).toBe(R.points.bossVaincu);
+  });
+
+  it('les courbes reprennent exactement la charge enregistrée', () => {
+    const p = nouvellePartie(R.debut);
+    simuler(p, 'parfait', 35);
+    const s = chargeParSemaine(p.etat, 12);
+    expect(s).toHaveLength(6);
+    expect(s.reduce((t, x) => t + x.charge, 0)).toBe(p.etat.logs.reduce((t, l) => t + l.charge, 0));
+    const j = jaugeParJour(p.etat, 84);
+    expect(j.filter((x) => x.ratio === null).length).toBe(R.jauge.calibrageJours - 1);
   });
 });

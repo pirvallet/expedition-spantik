@@ -139,9 +139,9 @@ Chaque variante a sa fiche, consultable d'un appui depuis la séance :
 
 **Modificateurs** : 1 ou 2 tirés au sort chaque lundi (tempête, portage, nuit polaire, terrain inconnu, silence radio, expédition légère), +20 chacun s'il est relevé.
 
-**Boss** : toutes les 6 semaines, cinq tests chiffrés (endurance, portage, force, gainage, mobilité). Le premier sert de référence. Le boss est vaincu si au moins 3 tests progressent : +200 points et une soirée débloquée.
+**Boss** : toutes les 6 semaines, cinq tests chiffrés (endurance, portage, force, gainage, mobilité). Le premier sert de référence. Le boss est vaincu si au moins 3 tests progressent : +200 points.
 
-## 7. Points et récompenses
+## 7. Points
 
 | Action | Points |
 | --- | --- |
@@ -153,7 +153,7 @@ Chaque variante a sa fiche, consultable d'un appui depuis la séance :
 | Décision d'alpiniste | +15 |
 | Boss vaincu | +200 |
 
-**Récompenses** : chaque étape atteinte sur la carte est annoncée (les photos de voyage débloquées ont été retirées le 28 nov. 2026). Chaque boss vaincu débloque une soirée définie à l'avance (bonne table, concert, comedy club). Chaque fin de chapitre ajoute une page de carnet d'expédition rédigée à partir des chiffres, et débloque un achat réel de matériel défini à l'avance. Les achats et les soirées sont saisis par l'utilisateur dans l'appli.
+**Étapes et carnet** : chaque étape atteinte sur la carte est annoncée, et chaque chapitre a sa page de carnet d'expédition rédigée à partir des chiffres. Les récompenses matérielles (photos débloquées, soirées, achats de matériel) ont été retirées les 28 et 29 nov. 2026.
 
 ## 8. Saisie
 

@@ -3,9 +3,7 @@ import { dateCourte, dateLocale } from '../../engine/dates';
 import { exporter, importer, restaurerCopie, type Copie } from '../../data/base';
 import { useJeu } from '../jeu';
 import type { Profil } from '../../engine/simulation';
-import { R } from '../../engine/regles';
 import { useAller } from '../navigation';
-import { lireRecompenses } from './Carnet';
 
 declare const __VERSION__: string;
 declare const __DATE_BUILD__: string;
@@ -171,41 +169,6 @@ function Recette() {
   );
 }
 
-function RecompensesSaisie() {
-  const { reglages, reglage } = useJeu();
-  const actuel = lireRecompenses(reglages);
-  const [achats, setAchats] = useState<Record<string, string>>(actuel.achats);
-  const [soirees, setSoirees] = useState(actuel.soirees.join('\n'));
-  const [msg, setMsg] = useState('');
-  const enregistrer = async () => {
-    const propres = Object.fromEntries(Object.entries(achats).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v));
-    await reglage('recompenses', { achats: propres, soirees: soirees.split('\n').map((s) => s.trim()).filter(Boolean) });
-    setMsg('Récompenses enregistrées.');
-  };
-  return (
-    <section className="card">
-      <h3>Récompenses</h3>
-      <p className="mute" style={{ margin: '4px 0 6px' }}>
-        Choisis-les à l'avance : un achat de matériel débloqué à la fin de chaque chapitre, et les soirées que débloqueront les boss vaincus.
-      </p>
-      {R.chapitres.map((c) => (
-        <label className="f" key={c.id}>
-          Fin du chapitre {c.id} · {c.name}
-          <input type="text" value={achats[String(c.id)] ?? ''} placeholder="ex. une frontale, des bâtons…" onChange={(e) => { setAchats({ ...achats, [String(c.id)]: e.target.value }); setMsg(''); }} />
-        </label>
-      ))}
-      <label className="f">
-        Soirées (une par ligne)
-        <textarea value={soirees} rows={4} placeholder={'Bonne table\nConcert\nComedy club'} onChange={(e) => { setSoirees(e.target.value); setMsg(''); }} />
-      </label>
-      <div className="row" style={{ marginTop: 10 }}>
-        <button className="btn pri" onClick={enregistrer}>Enregistrer</button>
-        {msg && <span className="mute">{msg}</span>}
-      </div>
-    </section>
-  );
-}
-
 export function Reglages() {
   const aller = useAller();
   const [persistant, setPersistant] = useState<boolean | null>(null);
@@ -220,7 +183,6 @@ export function Reglages() {
       </header>
       <Recette />
       <Sauvegarde />
-      <RecompensesSaisie />
       <section className="card">
         <h3>À propos</h3>
         <p className="mute" style={{ margin: '4px 0 0' }}>

@@ -13,6 +13,10 @@
 ## 28 novembre 2026 (lot 2)
 
 1. **Photos débloquées retirées** : chaque étape atteinte est simplement annoncée.
-2. **Récompenses saisies dans l'appli** (Réglages) : un achat de matériel par chapitre et une liste de soirées. Elles sont dans la sauvegarde, pas dans le code public.
+2. ~~Récompenses saisies dans l'appli~~ : retirées le 29 nov. 2026 (voir lot 3).
 3. **Cols, vérifications automatiques** : le test de Besham n'est accepté que si le niveau 2 est atteint dans toutes les familles au moment de la validation ; le Sommet n'est valable que si tous les tests frais le sont encore (`cols.liste[].niveauMinimumToutesFamilles`, `exigeTestsFraisValides`). Une fois franchi, un col ne se referme jamais (même après une reprise de blessure).
 4. **Réglages** accessibles par l'icône ⚙ en haut de l'écran ; la barre du bas a 5 onglets.
+
+## 29 novembre 2026 (lot 3)
+
+1. **Plus de récompenses matérielles** : ni soirées pour les boss, ni achats de matériel en fin de chapitre. Un boss vaincu rapporte ses points, le carnet garde ses pages.

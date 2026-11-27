@@ -50,6 +50,7 @@ export interface ResultatBoss {
   progres: number;
   vaincu: boolean;
   reference: boolean;
+  entree: string;
 }
 
 export interface ValidationCol {
@@ -527,11 +528,11 @@ function enregistrerBoss(etat: Etat, d: string, valeurs: Record<string, number>,
   let progres = 0;
   for (const t of R.testsBoss) if (prec && (valeurs[t.id] ?? 0) > (prec.valeurs[t.id] ?? 0)) progres++;
   const vaincu = !!prec && progres >= 3;
-  etat.boss.push({ date: d, valeurs, progres, vaincu, reference: !prec });
+  etat.boss.push({ date: d, valeurs, progres, vaincu, reference: !prec, entree });
   if (!prec) evt(etat, d, 'Boss de référence enregistré : les prochains se compareront à lui', entree);
   else if (vaincu) {
     etat.points += R.points.bossVaincu;
-    evt(etat, d, `Boss vaincu (${progres}/${R.testsBoss.length} tests en progrès) : +${R.points.bossVaincu} points et une soirée débloquée`, entree);
+    evt(etat, d, `Boss vaincu (${progres}/${R.testsBoss.length} tests en progrès) : +${R.points.bossVaincu} points`, entree);
   } else evt(etat, d, `Boss non vaincu (${progres}/${R.testsBoss.length} tests en progrès) : il reviendra dans ${R.bossToutesLesSemaines} semaines`, entree);
 }
 

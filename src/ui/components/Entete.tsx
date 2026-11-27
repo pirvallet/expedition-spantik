@@ -12,7 +12,7 @@ export function Entete() {
     <header className="top">
       <div className="row sp" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
         <small>{c ? `Chapitre ${c.id} · ${c.name} · semaine ${semainesDansChapitre(aujourdhui, c) + 1}` : 'Préparatifs'}</small>
-        <button className="engrenage" onClick={() => aller('reglages')} aria-label="Réglages : sauvegarde, récompenses, recette">
+        <button className="engrenage" onClick={() => aller('reglages')} aria-label="Réglages : sauvegarde et recette">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path
               fill="currentColor"

@@ -128,6 +128,27 @@ textarea { resize: vertical; }
 .chiffres b { display: block; font-family: Archivo, sans-serif; font-size: 20px; font-variant-numeric: tabular-nums; }
 .chiffres span { font-size: 12px; color: var(--mute); }
 .page-carnet.en-cours { border-style: dashed; }
-.recompense { background: color-mix(in srgb, var(--acc) 18%, var(--card)); }
 .annonce { border-top: 5px solid var(--good); }
 .grid2 .pleine { grid-column: 1 / -1; }
+.wx { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.annonce-boss { border-left: 5px solid var(--acc); }
+.courbe { margin: 10px 0 0; }
+.courbe svg, .petite-courbe svg { width: 100%; height: auto; display: block; overflow: visible; }
+.courbe .grille { stroke: var(--line); stroke-width: 1; }
+.courbe .axe { fill: var(--mute); font: 10px Inter, sans-serif; }
+.courbe g { cursor: pointer; }
+.barre-charge { fill: var(--acc); opacity: 0.75; }
+.courbe g.sel .barre-charge { opacity: 1; }
+.repere-prevu { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.ligne-jauge { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.point-jauge { fill: var(--ink); stroke: var(--card); stroke-width: 2; }
+.courbe figcaption { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: var(--mute); margin-top: 4px; }
+.lecture { color: var(--ink); }
+.legende { display: inline-flex; align-items: center; gap: 6px; }
+.pastille-charge { width: 12px; height: 10px; border-radius: 3px 3px 0 0; background: var(--acc); display: inline-block; }
+.pastille-prevue { width: 12px; height: 2px; background: var(--ink); display: inline-block; }
+.multiples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.petite-courbe { margin: 0; font-size: 13px; }
+.petite-courbe figcaption { margin-bottom: 4px; min-height: 52px; }
+.petite-courbe figcaption .mute { display: block; font-size: 12px; }
+.encre { color: var(--ink); }

@@ -57,6 +57,10 @@ export interface Col {
   etape: string;
   test: string[];
   frais: boolean;
+  /** le test n'est accepté que si toutes les familles ont au moins ce niveau */
+  niveauMinimumToutesFamilles?: number;
+  /** valable seulement si tous les autres tests « frais » le sont encore */
+  exigeTestsFraisValides?: boolean;
 }
 
 export interface Regles {

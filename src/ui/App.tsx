@@ -7,13 +7,16 @@ import { Aujourdhui } from './screens/Aujourdhui';
 import { Arbres } from './screens/Arbres';
 import { Forme } from './screens/Forme';
 import { Reglages } from './screens/Reglages';
+import { Carte } from './screens/Carte';
+import { Carnet } from './screens/Carnet';
+import { Navigation, type Onglet } from './navigation';
 
-type Onglet = 'jour' | 'arbres' | 'forme' | 'reglages';
 const ONGLETS: [Onglet, string][] = [
   ['jour', "Aujourd'hui"],
+  ['carte', 'Carte'],
   ['arbres', 'Arbres'],
   ['forme', 'Forme'],
-  ['reglages', 'Réglages'],
+  ['carnet', 'Carnet'],
 ];
 
 function BandeauMiseAJour() {
@@ -73,13 +76,15 @@ function Ecrans() {
     document.title = 'Expédition Spantik';
   }, []);
   return (
-    <>
+    <Navigation.Provider value={aller}>
       <div className="app">
         <Bandeaux aller={aller} />
         <main>
           {onglet === 'jour' && <Aujourdhui />}
+          {onglet === 'carte' && <Carte />}
           {onglet === 'arbres' && <Arbres />}
           {onglet === 'forme' && <Forme />}
+          {onglet === 'carnet' && <Carnet />}
           {onglet === 'reglages' && <Reglages />}
         </main>
       </div>
@@ -92,7 +97,7 @@ function Ecrans() {
           ))}
         </div>
       </nav>
-    </>
+    </Navigation.Provider>
   );
 }
 

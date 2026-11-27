@@ -5,6 +5,28 @@ import { calculMET, exercicesPour, faitLe, kcal, planPour, type Version } from '
 import { useJeu } from '../jeu';
 import { Entete } from '../components/Entete';
 import { Fiche, type FicheOuverte } from '../components/Fiche';
+import { etatCarte } from '../../engine/carte';
+import { useAller } from '../navigation';
+
+function AnnonceEtape() {
+  const { etat, reglages, reglage } = useJeu();
+  const aller = useAller();
+  const c = useMemo(() => etatCarte(etat), [etat]);
+  const vue = (reglages.etapeAnnoncee as number | undefined) ?? 0;
+  if (c.etape <= vue) return null;
+  const e = R.etapesCarte[c.etape];
+  return (
+    <section className="card annonce">
+      <div className="mute">Nouvelle étape atteinte</div>
+      <h2 style={{ margin: '4px 0 6px' }}>{e.nom}</h2>
+      <p className="mute" style={{ margin: 0 }}>Jour {e.jour} de l'expédition. Le corps a fait le chemin, semaine après semaine.</p>
+      <div className="row" style={{ marginTop: 10 }}>
+        <button className="btn" onClick={() => aller('carte')}>Voir la carte</button>
+        <button className="btn ghost" onClick={() => reglage('etapeAnnoncee', c.etape)}>Continuer</button>
+      </div>
+    </section>
+  );
+}
 
 function ChoixRessenti({ valeur, choisir, nom }: { valeur: Ressenti; choisir: (r: Ressenti) => void; nom: string }) {
   return (
@@ -276,6 +298,7 @@ export function Aujourdhui() {
     <>
       <Entete />
       <CarteSeance />
+      <AnnonceEtape />
       <CarteHorsProgramme />
     </>
   );

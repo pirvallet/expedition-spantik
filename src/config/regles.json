@@ -894,7 +894,8 @@
           "1 h 30 de portage à 10 kg avec escaliers",
           "Niveau 2 atteint dans toutes les familles de renfo"
         ],
-        "frais": false
+        "frais": false,
+        "niveauMinimumToutesFamilles": 2
       },
       {
         "etape": "Chilas",
@@ -946,7 +947,8 @@
           "Très longue journée d'effort continu simulant le jour du sommet",
           "Tous les tests frais encore valides"
         ],
-        "frais": true
+        "frais": true,
+        "exigeTestsFraisValides": true
       }
     ]
   },

@@ -4,7 +4,8 @@ import { ajouterJours, jourSemaine } from './dates';
 import {
   ciblePalier, etatInitial, exercicesPour, grade, idDeBase, jauge, meteoDuJour, planPour, rejouer, type Etat, type Log,
 } from './moteur';
-import { etatCarte, limiteFraicheur } from './carte';
+import { etatCarte, etatCols, limiteFraicheur } from './carte';
+import { carnet } from './carnet';
 import { avancer, nouvellePartie, saisir, simuler } from './simulation';
 import { creerEntree } from './journal';
 
@@ -13,7 +14,7 @@ const veille = (d: string) => ajouterJours(d, -1);
 function logDur(date: string): Log {
   return {
     entree: 'test', date, id: 'courseDure', nom: 'Course dure', int: 'dur', min: 40, met: 9.5, ressenti: 'normal',
-    kcal: 0, charge: 380, prevue: 380, points: 38, carte: 380, horsProgramme: false,
+    kcal: 0, charge: 380, prevue: 380, points: 38, carte: 380, horsProgramme: false, km: 0, dp: 0,
   };
 }
 
@@ -202,6 +203,7 @@ describe('carte', () => {
     expect(c.volume).toBeGreaterThan(91);
     expect(c.position).toBe(91);
     expect(c.auPiedDuCol?.etape).toBe('Karakoram Highway, Besham');
+    for (const f of R.familles) if (p.etat.niveaux[f.id].niveau < 2) saisir(p, { type: 'ajustementNiveau', famille: f.id, delta: 1 });
     saisir(p, { type: 'col', etape: 'Karakoram Highway, Besham', valeurs: {} });
     saisir(p, { type: 'col', etape: 'Chilas', valeurs: {} });
     const c2 = etatCarte(p.etat);
@@ -228,5 +230,58 @@ describe('séance hors programme', () => {
     expect(logs).toHaveLength(2);
     expect(logs[0].date).toBe(ajouterJours(R.debut, 5));
     expect(logs[0].points).toBe(Math.round(logs[0].charge / 10));
+  });
+});
+
+describe('cols : vérifications automatiques', () => {
+  const BESHAM = 'Karakoram Highway, Besham';
+  it('Besham n’est pas accepté tant qu’une famille est sous le niveau 2', () => {
+    const p = nouvellePartie(R.debut);
+    for (const f of R.familles.slice(1)) saisir(p, { type: 'ajustementNiveau', famille: f.id, delta: 1 });
+    saisir(p, { type: 'col', etape: BESHAM, valeurs: { duree: 90 } });
+    const col = etatCols(p.etat).find((c) => c.etape === BESHAM)!;
+    expect(col.valide).toBe(false);
+    expect(col.raison).toContain(R.familles[0].nom);
+    saisir(p, { type: 'ajustementNiveau', famille: R.familles[0].id, delta: 1 });
+    saisir(p, { type: 'col', etape: BESHAM, valeurs: { duree: 90 } });
+    expect(etatCols(p.etat).find((c) => c.etape === BESHAM)!.valide).toBe(true);
+  });
+
+  it('un col franchi ne se referme pas après une reprise de blessure', () => {
+    const p = nouvellePartie(R.debut);
+    for (const f of R.familles) saisir(p, { type: 'ajustementNiveau', famille: f.id, delta: 1 });
+    saisir(p, { type: 'col', etape: BESHAM, valeurs: {} });
+    saisir(p, { type: 'blessure', zone: 'genou' });
+    avancer(p, 3);
+    saisir(p, { type: 'blessure', zone: '' });
+    expect(p.etat.niveaux.squat.niveau).toBe(1);
+    expect(etatCols(p.etat).find((c) => c.etape === BESHAM)!.valide).toBe(true);
+  });
+
+  it('le Sommet n’est valable que si le test frais du Camp 1 l’est encore', () => {
+    const limite = limiteFraicheur();
+    const sommet = (j: ReturnType<typeof creerEntree>[]) =>
+      etatCols(rejouer(j, '2028-06-01')).find((c) => c.etape.startsWith('Sommet'))!;
+    const s = creerEntree(ajouterJours(limite, 20), { type: 'col', etape: 'Sommet du Spantik, 7 027 m', valeurs: {} });
+    expect(sommet([s]).valide).toBe(false);
+    const campPerime = creerEntree(ajouterJours(limite, -1), { type: 'col', etape: 'Camp 1', valeurs: {} });
+    expect(sommet([campPerime, s]).valide).toBe(false);
+    const campFrais = creerEntree(limite, { type: 'col', etape: 'Camp 1', valeurs: {} });
+    expect(sommet([campFrais, s]).valide).toBe(true);
+  });
+});
+
+describe('carnet', () => {
+  it('rédige une page par chapitre commencé, avec des chiffres cohérents', () => {
+    const p = nouvellePartie(R.debut);
+    simuler(p, 'parfait', 100);
+    const pages = carnet(p.journal, p.etat.aujourdhui);
+    expect(pages).toHaveLength(2);
+    expect(pages[0].termine).toBe(true);
+    expect(pages[1].termine).toBe(false);
+    const total = p.etat.logs.reduce((s, l) => s + l.charge, 0);
+    expect(pages[0].charge + pages[1].charge).toBe(total);
+    expect(pages[0].seances).toBeGreaterThan(50);
+    expect(pages[0].texte[0]).toContain('séances du programme');
   });
 });

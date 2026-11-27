@@ -9,3 +9,10 @@
 5. **Suivi du prototype** sur les petits écarts : en zone rouge, toutes les séances sont allégées tant que la jauge reste rouge ; les séances hors programme ne comptent pas dans le plafond de séances dures.
 6. **Valeurs du prototype rapatriées** dans `regles.json` sans changement : course dès le 4 janvier, remplacement en mode blessure, version facile au plafond, pénalités météo, portage lourd.
 7. **Application web installable (PWA) plutôt qu'APK** : mises à jour automatiques, aucune clé de signature à conserver, données sur le téléphone.
+
+## 28 novembre 2026 (lot 2)
+
+1. **Photos débloquées retirées** : chaque étape atteinte est simplement annoncée.
+2. **Récompenses saisies dans l'appli** (Réglages) : un achat de matériel par chapitre et une liste de soirées. Elles sont dans la sauvegarde, pas dans le code public.
+3. **Cols, vérifications automatiques** : le test de Besham n'est accepté que si le niveau 2 est atteint dans toutes les familles au moment de la validation ; le Sommet n'est valable que si tous les tests frais le sont encore (`cols.liste[].niveauMinimumToutesFamilles`, `exigeTestsFraisValides`). Une fois franchi, un col ne se referme jamais (même après une reprise de blessure).
+4. **Réglages** accessibles par l'icône ⚙ en haut de l'écran ; la barre du bas a 5 onglets.

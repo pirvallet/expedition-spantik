@@ -1,6 +1,6 @@
 // Avancée sur la carte et cols (tests de capacité obligatoires).
 import { R } from './regles';
-import { ajouterJours, indexSemaine } from './dates';
+import { ajouterJours, dateCourte, indexSemaine } from './dates';
 import { planPour, type Etat, type ValidationCol } from './moteur';
 
 /** Jours d'expédition gagnés par le volume, et jours attendus à cette date. */
@@ -30,7 +30,7 @@ export const limiteFraicheur = () => ajouterJours(R.cols.depart, -7 * R.cols.fra
 
 export function validationValable(etape: string, v: ValidationCol): boolean {
   const col = R.cols.liste.find((c) => c.etape === etape);
-  if (!col) return false;
+  if (!col || !v.acceptee) return false;
   return !col.frais || v.date >= limiteFraicheur();
 }
 
@@ -40,18 +40,34 @@ export interface EtatCol {
   test: string[];
   frais: boolean;
   valide: boolean;
-  /** dernière validation, même périmée */
+  /** date de la validation retenue */
+  depuis: string | null;
+  /** dernière tentative déclarée, même refusée ou périmée */
   validation: ValidationCol | null;
   perime: boolean;
+  /** pourquoi le test n'est pas (ou plus) valable */
+  raison?: string;
 }
 
 export function etatCols(etat: Etat): EtatCol[] {
-  return R.cols.liste.map((c) => {
+  const base = R.cols.liste.map((c) => {
     const jour = R.etapesCarte.find((e) => e.nom === c.etape)?.jour ?? 0;
     const vs = etat.cols.filter((v) => v.etape === c.etape);
     const derniere = vs[vs.length - 1] ?? null;
-    const valide = vs.some((v) => validationValable(c.etape, v));
-    return { etape: c.etape, jour, test: c.test, frais: c.frais, valide, validation: derniere, perime: !!derniere && !valide };
+    const bonne = [...vs].reverse().find((v) => validationValable(c.etape, v)) ?? null;
+    const acceptee = vs.some((v) => v.acceptee);
+    let raison: string | undefined;
+    if (!bonne && derniere) raison = !derniere.acceptee ? derniere.raison : `test trop ancien : il doit dater du ${dateCourte(limiteFraicheur())} ${limiteFraicheur().slice(0, 4)} ou après`;
+    return {
+      etape: c.etape, jour, test: c.test, frais: c.frais, valide: !!bonne, depuis: bonne?.date ?? null,
+      validation: derniere, perime: acceptee && !bonne && c.frais, raison, exige: !!c.exigeTestsFraisValides,
+    };
+  });
+  // le Sommet exige que tous les autres tests frais soient encore valables
+  return base.map(({ exige, ...c }) => {
+    if (!exige || !c.valide) return c;
+    const manquent = base.filter((x) => x.frais && !x.exige && !x.valide).map((x) => x.etape);
+    return manquent.length ? { ...c, valide: false, depuis: null, raison: `test frais encore à valider : ${manquent.join(', ')}` } : c;
   });
 }
 

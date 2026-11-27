@@ -153,7 +153,7 @@ Chaque variante a sa fiche, consultable d'un appui depuis la séance :
 | Décision d'alpiniste | +15 |
 | Boss vaincu | +200 |
 
-**Récompenses** : à chaque étape de la carte, une photo de voyage de l'utilisateur à choisir parmi ses tirages (emplacement à prévoir, il fournira les images). Chaque boss vaincu débloque une soirée définie à l'avance (bonne table, concert, comedy club). Chaque fin de chapitre ajoute une page de carnet d'expédition rédigée à partir des chiffres, et débloque un achat réel de matériel défini à l'avance.
+**Récompenses** : chaque étape atteinte sur la carte est annoncée (les photos de voyage débloquées ont été retirées le 28 nov. 2026). Chaque boss vaincu débloque une soirée définie à l'avance (bonne table, concert, comedy club). Chaque fin de chapitre ajoute une page de carnet d'expédition rédigée à partir des chiffres, et débloque un achat réel de matériel défini à l'avance. Les achats et les soirées sont saisis par l'utilisateur dans l'appli.
 
 ## 8. Saisie
 
@@ -181,5 +181,5 @@ L'utilisateur trouvera des anomalies à l'usage et installera des versions corri
 **Lots**
 
 1. Écran Aujourd'hui, saisie (y compris hors programme), arbres de renfo, jauge de forme, mode blessure, repos déplaçable, fiches d'exercice illustrées, sauvegarde et export, mises à jour sans perte de données.
-2. Carte avec ses cols et leurs tests, indicateur « Prêt pour le Spantik », photos débloquées, carnet.
+2. Carte avec ses cols et leurs tests, indicateur « Prêt pour le Spantik », carnet.
 3. Météo, modificateurs, boss et courbes.

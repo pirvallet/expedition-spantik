@@ -29,6 +29,8 @@ export interface Log {
   /** charge retenue pour l'avancée sur la carte */
   carte: number;
   horsProgramme: boolean;
+  km: number;
+  dp: number;
 }
 
 export interface Evenement {
@@ -55,6 +57,9 @@ export interface ValidationCol {
   date: string;
   valeurs: Record<string, string | number>;
   entree: string;
+  /** faux si une condition vérifiée automatiquement n'était pas remplie */
+  acceptee: boolean;
+  raison?: string;
 }
 
 export interface Etat {
@@ -405,6 +410,7 @@ function appliquerSeance(etat: Etat, e: Extract<Entree, { type: 'seance' }>) {
     ajouterLog(etat, {
       entree: e.id, date: d, id: 'libre-' + autre.id, nom: autre.nom, min: e.min, met: autre.met, ressenti: e.ressenti,
       kcal: kcal(autre.met, e.min), charge, prevue: 0, points: ptsDeCharge(charge), carte: charge, horsProgramme: true,
+      km: e.km || 0, dp: e.dp || 0,
     });
     evt(etat, d, `Séance saisie un jour de repos : comptée hors programme`, e.id);
     return;
@@ -459,6 +465,8 @@ function appliquerSeance(etat: Etat, e: Extract<Entree, { type: 'seance' }>) {
     kcal: kcal(met, e.min), charge, prevue, points: pts,
     carte: e.adaptee && pl.adaptee ? Math.max(charge, Math.round(pl.min * pl.met)) : charge,
     horsProgramme: false,
+    km: e.km || 0,
+    dp: e.dp || 0,
   });
   const ress = e.ressenti !== 'normal' ? `, ressenti ${R.ressenti[e.ressenti][1].toLowerCase()}` : '';
   evt(etat, d, `${base.nom} : ${e.min} min à ${met} MET${ress}, charge ${charge}, ≈ ${kcal(met, e.min)} kcal, +${pts} points`, e.id);
@@ -480,7 +488,7 @@ function appliquerLibre(etat: Etat, e: Extract<Entree, { type: 'libre' }>) {
     ajouterLog(etat, {
       entree: e.id, date: dd, id: 'libre-' + ty.id, nom: ty.nom, min: par, met, ressenti: e.ressenti,
       kcal: kcal(met, par), charge, prevue: remplace ? Math.round(pl.min * pl.met) : 0, points: pts, carte: charge,
-      horsProgramme: !remplace,
+      horsProgramme: !remplace, km: (e.km || 0) / n, dp: (e.dp || 0) / n,
     });
     evt(
       etat, dd,
@@ -574,9 +582,14 @@ export function appliquer(etat: Etat, e: Entree): void {
       L.ok = 0;
       return evt(etat, d, `Ajustement manuel : ${FAMILLE[e.famille].nom} au niveau ${L.niveau}`, e.id);
     }
-    case 'col':
-      etat.cols.push({ etape: e.etape, date: d, valeurs: e.valeurs, entree: e.id });
-      return evt(etat, d, `Test du col validé : ${e.etape}`, e.id);
+    case 'col': {
+      const col = R.cols.liste.find((c) => c.etape === e.etape);
+      const min = col?.niveauMinimumToutesFamilles;
+      const manquent = min ? R.familles.filter((f) => etat.niveaux[f.id].niveau < min).map((f) => f.nom) : [];
+      const raison = manquent.length ? `niveau ${min} pas encore atteint en ${manquent.join(', ')}` : undefined;
+      etat.cols.push({ etape: e.etape, date: d, valeurs: e.valeurs, entree: e.id, acceptee: !raison, raison });
+      return evt(etat, d, raison ? `Test du col non accepté (${e.etape}) : ${raison}` : `Test du col validé : ${e.etape}`, e.id);
+    }
     case 'boss':
       return enregistrerBoss(etat, d, e.valeurs, e.id);
     case 'modificateur': {
